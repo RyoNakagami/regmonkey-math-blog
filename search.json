@@ -1,0 +1,135 @@
+[
+  {
+    "objectID": "REFERENCES.html",
+    "href": "REFERENCES.html",
+    "title": "References",
+    "section": "",
+    "text": "オンラインコンテンツ\n\nglossary:\n  - def: &lt;a href=\"https://adam.math.hhu.de/#/g/leanprover-community/nng4\"&gt;Natural Number Game&lt;/a&gt;\n    description: |\n      自然数を自前で定義し，その基本的な性質を示すことで，Leanの使い方を学ぶオンラインチュートリアル"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "某経済学研究科修士取得後，どこかのコンサル会社に勤務してます． Arsenalが好きです．"
+  },
+  {
+    "objectID": "CHANGELOG.html",
+    "href": "CHANGELOG.html",
+    "title": "Changelog",
+    "section": "",
+    "text": "All notable changes to this project will be documented in this file.\nThe format is based on Keep a Changelog, and this project adheres to Semantic Versioning.\n\n\n\n\n\nInitial release.\n\n\n\nQuarto website scaffold (_quarto.yml, index.qmd, about.qmd, REFERENCES.qmd) published via GitHub Pages\nLean 4 Lake project under _lean/ with pinned toolchain and dependencies for running article code\nLean execution from articles via knitr chunks (script/lean-engine.R) with freeze: auto caching\nFirst post: sequence convergence (posts/2026-08-03-sequence-convergence/) with Lean source SequenceConvergence_20260803.lean\nQuarto extensions: regmonkey_glossary_generator, reveal_vspace, pseudocode (leovan), custom-numbered-blocks (ute)\nCustom theming (light/dark SCSS, web fonts, MathJax setup) and Lean 4 syntax highlighting (syntax/lean4.xml)\nGoogle Tag Manager and Search Console setup (include/setup_googletagmanager*.html, seo/)\nRepository tooling: pre-commit config, editorconfig, VS Code settings/snippets, GitHub issue templates, commit rules (docs/COMMITRULES.md)"
+  },
+  {
+    "objectID": "CHANGELOG.html#section",
+    "href": "CHANGELOG.html#section",
+    "title": "Changelog",
+    "section": "",
+    "text": "Initial release.\n\n\n\nQuarto website scaffold (_quarto.yml, index.qmd, about.qmd, REFERENCES.qmd) published via GitHub Pages\nLean 4 Lake project under _lean/ with pinned toolchain and dependencies for running article code\nLean execution from articles via knitr chunks (script/lean-engine.R) with freeze: auto caching\nFirst post: sequence convergence (posts/2026-08-03-sequence-convergence/) with Lean source SequenceConvergence_20260803.lean\nQuarto extensions: regmonkey_glossary_generator, reveal_vspace, pseudocode (leovan), custom-numbered-blocks (ute)\nCustom theming (light/dark SCSS, web fonts, MathJax setup) and Lean 4 syntax highlighting (syntax/lean4.xml)\nGoogle Tag Manager and Search Console setup (include/setup_googletagmanager*.html, seo/)\nRepository tooling: pre-commit config, editorconfig, VS Code settings/snippets, GitHub issue templates, commit rules (docs/COMMITRULES.md)"
+  },
+  {
+    "objectID": "posts/2026-08-03-sequence-convergence/index.html",
+    "href": "posts/2026-08-03-sequence-convergence/index.html",
+    "title": "\\(a^n/ n!\\) は収束するか？",
+    "section": "",
+    "text": "Exercise 1  任意の実数 \\(a \\in \\mathbb R\\) に対して\n\\[\n\\lim_{n\\to\\infty}\\frac{a^n}{n!}=0\n\\]"
+  },
+  {
+    "objectID": "posts/2026-08-03-sequence-convergence/index.html#問題",
+    "href": "posts/2026-08-03-sequence-convergence/index.html#問題",
+    "title": "\\(a^n/ n!\\) は収束するか？",
+    "section": "",
+    "text": "Exercise 1  任意の実数 \\(a \\in \\mathbb R\\) に対して\n\\[\n\\lim_{n\\to\\infty}\\frac{a^n}{n!}=0\n\\]"
+  },
+  {
+    "objectID": "posts/2026-08-03-sequence-convergence/index.html#証明-1",
+    "href": "posts/2026-08-03-sequence-convergence/index.html#証明-1",
+    "title": "\\(a^n/ n!\\) は収束するか？",
+    "section": "証明 1",
+    "text": "証明 1\n\\[\nx_n = \\frac{a^n}{n!}\n\\]\nと定義すると，\n\n\\[\n\\begin{align}\n\\frac{x_{n+1}}{x_n}\n  &= \\frac{a^{n+1}/(n+1)!}{a^{n}/n!}\\\\\n  &= \\frac{a}{n+1}\n\\end{align}\n\\]\n\nここで，\\(N \\geq 2 |a|\\) となるようにすると，\n\\[\n\\left|\\frac{x_{n+1}}{x_n}\\right| \\leq \\frac{1}{2} \\qquad \\forall n \\geq N\n\\]\nしたがって，任意の \\(k\\ge0\\) に対して\n\\[\n|x_{N+k}|\n\\le\n\\left(\\frac12\\right)^k\n|x_N|\n\\]\nRHSは \\(k\\to\\infty\\) で \\(0\\) に収束するので，\n\\[\n\\lim_{n\\to\\infty}x_n=0.\n\\]"
+  },
+  {
+    "objectID": "posts/2026-08-03-sequence-convergence/index.html#証明-2-ダランベールの収束判定法比判定法-ratio-test",
+    "href": "posts/2026-08-03-sequence-convergence/index.html#証明-2-ダランベールの収束判定法比判定法-ratio-test",
+    "title": "\\(a^n/ n!\\) は収束するか？",
+    "section": "証明 2: ダランベールの収束判定法(比判定法, Ratio Test)",
+    "text": "証明 2: ダランベールの収束判定法(比判定法, Ratio Test)\n証明2では，次の2つの定理を用いる．\n\nTheorem 1 ダランベールの収束判定法(比判定法, Ratio Test)\n級数 \\(\\displaystyle\\sum_{n=0}^{\\infty}x_n\\) について，\n\\[\n\\lim_{n\\to\\infty}\n\\left|\n\\frac{x_{n+1}}{x_n}\n\\right|\n=L\n\\]\nが存在し，\\(L&lt;1\\) ならば，\\(\\displaystyle\\sum_{n=0}^{\\infty}x_n\\) は絶対収束する．\n\n\nTheorem 2 収束級数の一般項は \\(0\\) に収束する\n級数 \\(\\displaystyle\\sum_{n=0}^{\\infty}x_n\\) が収束するならば，\n\\[\n\\lim_{n\\to\\infty}x_n=0\n\\]\nである．これは級数収束の必要条件である．\n\nStep 1: Ratio Test の適用\n級数\n\\[\n\\sum_{n=0}^{\\infty}x_n\n\\qquad\nx_n=\\frac{a^n}{n!}\n\\]\nを考える．比を計算すると，\n\n\\[\n\\left|\n\\frac{x_{n+1}}{x_n}\n\\right|\n=\n\\left|\n\\frac{a^{n+1}/(n+1)!}{a^{n}/n!}\n\\right|\n=\n\\frac{|a|}{n+1}\n\\]\n\nであり，\n\\[\n\\lim_{n\\to\\infty}\n\\frac{|a|}{n+1}\n=\n0&lt;1\n\\]\nである．よって Theorem 1 より，\n\\[\n\\sum_{n=0}^{\\infty}\\frac{a^n}{n!}\n\\]\nは絶対収束する．ここまでが Ratio Test の適用である．\nStep 2: 一般項の収束\n級数 \\(\\displaystyle\\sum_{n=0}^{\\infty}\\frac{a^n}{n!}\\) が収束するので，Theorem 2 より\n\\[\n\\lim_{n\\to\\infty}\\frac{a^n}{n!}=0\n\\]\nが得られる．したがって示された．\n論理の流れをまとめると，次のようになる．\n\n\\[\n\\begin{align*}\n&\\left|\\frac{x_{n+1}}{x_n}\\right| \\to 0 &lt; 1\\\\[3pt]\n&\\qquad\\Downarrow \\quad \\text{(Theorem 1: Ratio Test)}\\\\[3pt]\n&\\sum_{n=0}^{\\infty}x_n \\ \\text{は収束}\\\\[3pt]\n&\\qquad\\Downarrow \\quad \\text{(Theorem 2: 収束級数の一般項は } 0 \\text{)}\\\\[3pt]\n&x_n \\to 0\n\\end{align*}\n\\]\n\n\nLeanを用いた証明\n上の証明を Lean 4 + Mathlib で形式化します．\n\n手順\n\nStep 1（hratio）：\\(n \\ge \\lceil 2|a| \\rceil\\) ならば \\(|x_{n+1}| \\le \\frac{1}{2}|x_n|\\)\nStep 2（hsum）：比が最終的に \\(\\frac{1}{2} &lt; 1\\) で抑えられるので，ダランベールの収束判定法 summable_of_ratio_norm_eventually_le により級数 \\(\\sum_n a^n/n!\\) は収束\nStep 3：収束級数の一般項は \\(0\\) に収束する（Summable.tendsto_atTop_zero）\n\nという流れ\n\nimport Mathlib\n\nopen Filter Topology\nopen scoped Nat\n\nnamespace RegmonkeyMath\n\n/-- 任意の実数 `a` に対して `aⁿ/n!` は `0` に収束する． -/\ntheorem my_tendsto_pow_div_factorial_atTop (a : ℝ) :\n    Tendsto (fun n ↦ a ^ n / n ! : ℕ → ℝ) atTop (𝓝 0) := by\n  -- Step 1: n ≥ ⌈2|a|⌉ ならば |x_{n+1}| ≤ (1/2)|x_n|\n  have hratio : ∀ᶠ n in atTop,\n      ‖a ^ (n + 1) / ((n + 1)! : ℝ)‖ ≤ 1 / 2 * ‖a ^ n / (n ! : ℝ)‖ := by\n    filter_upwards [eventually_ge_atTop ⌈2 * |a|⌉₊] with n hn\n    -- n ≥ ⌈2|a|⌉ から 2|a| ≤ n + 1 を取り出す\n    have h2a : 2 * |a| ≤ (n : ℝ) + 1 := by\n      have h₁ : 2 * |a| ≤ (⌈2 * |a|⌉₊ : ℝ) := Nat.le_ceil _\n      have h₂ : ((⌈2 * |a|⌉₊ : ℕ) : ℝ) ≤ n := by exact_mod_cast hn\n      linarith\n    --- (n+1)! = (n+1)n!\n    have hfac : ((n + 1)! : ℝ) = ((n : ℝ) + 1) * n ! := by\n      rw [Nat.factorial_succ]; push_cast; ring\n    --- 分母 n+1 が正であること\n    have hn1 : (0 : ℝ) &lt; (n : ℝ) + 1 := by positivity\n    rw [Real.norm_eq_abs, Real.norm_eq_abs]\n    calc |a ^ (n + 1) / ((n + 1)! : ℝ)|\n        = |a| / ((n : ℝ) + 1) * (|a| ^ n / n !) := by\n          rw [abs_div, abs_pow, Nat.abs_cast, hfac, pow_succ]\n          field_simp\n      _ ≤ 1 / 2 * (|a| ^ n / n !) := by\n          have h : |a| / ((n : ℝ) + 1) ≤ 1 / 2 := by\n            rw [div_le_iff₀ hn1]\n            linarith\n          exact mul_le_mul_of_nonneg_right h (by positivity)\n      _ = 1 / 2 * |a ^ n / (n ! : ℝ)| := by\n          rw [abs_div, abs_pow, Nat.abs_cast]\n  -- Step 2: 比判定法により級数 Σ aⁿ/n! は収束する\n  have hsum : Summable (fun n ↦ a ^ n / n ! : ℕ → ℝ) :=\n    summable_of_ratio_norm_eventually_le (by norm_num) hratio\n  -- Step 3: 収束級数の一般項は 0 に収束する\n  exact hsum.tendsto_atTop_zero\n\nend RegmonkeyMath\n\n\nLeanコード解説\n主張の宣言\ntheorem my_tendsto_pow_div_factorial_atTop (a : ℝ) :\n    Tendsto (fun n ↦ a ^ n / n ! : ℕ → ℝ) atTop (𝓝 0) := by\n\ntheorem コマンド: 証明したい命題を定義するコマンド\nexample コマンドを用いてもよい（あとで参照することはできなくなる）\n\nTendsto コマンド\n\n\n\n\n書き方\n意味\n\n\n\n\nTendsto f atTop (𝓝 L)\n\\(\\lim_{n\\to\\infty}f(n)=L\\)\n\n\nTendsto f atTop atTop\n\\(f(n)\\to+\\infty\\)（発散）\n\n\nTendsto f (𝓝 c) (𝓝 L)\n\\(\\lim_{x\\to c}f(x)=L\\)\n\n\nTendsto f (𝓝[&gt;] c) (𝓝 L)\n右極限 \\(\\lim_{x\\to c^+}f(x)=L\\)\n\n\nTendsto f atBot (𝓝 L)\n\\(\\lim_{x\\to-\\infty}f(x)=L\\)\n\n\n\n\natTop と 𝓝 0\n\natTop: 「十分大きいところ」を表すフィルタ．「ある \\(N\\) 以上の要素をすべて含む集合」の集まりとして定義される\n𝓝 0: 点 \\(0\\) の近傍全体の集まり（近傍フィルタ）．\\(\\varepsilon\\)-論法の「任意の \\(\\varepsilon &gt; 0\\)」をひとつのオブジェクトに束ねたもの\nTendsto f atTop (𝓝 0) を展開すると \\(\\forall \\varepsilon &gt; 0,\\ \\exists N,\\ \\forall n \\geq N,\\ |f(n)| &lt; \\varepsilon\\) と同値\n\nfilter_upwards: eventually の具体化\nfilter_upwards [eventually_ge_atTop ⌈2 * |a|⌉₊] with n hn\n\neventually_ge_atTop ⌈2|a|⌉₊: 「いずれ \\(n \\geq \\lceil 2|a| \\rceil\\) になる」という事実\nfilter_upwards [...] with n hn: 「以降 \\(n \\geq \\lceil 2|a| \\rceil\\) を満たす \\(n\\) をひとつ固定して示せばよい」とゴールを変換し，仮定 hn : ⌈2 * |a|⌉₊ ≤ n を得る\n⌈·⌉₊: 自然数への切り上げ（Nat.ceil）\n\nキャスト処理\nhave h2a : 2 * |a| ≤ (n : ℝ) + 1 := by\n  have h₁ : 2 * |a| ≤ (⌈2 * |a|⌉₊ : ℝ) := Nat.le_ceil _\n  have h₂ : ((⌈2 * |a|⌉₊ : ℕ) : ℝ) ≤ n := by exact_mod_cast hn\n  linarith\n不等式の鎖 \\(2|a| \\leq \\lceil 2|a| \\rceil \\leq n \\leq n+1\\) を構成している．\n\n\n\n\nタクティク / 補題\n役割\n\n\n\n\nNat.le_ceil\n実数はその切り上げ以下\n\n\nexact_mod_cast\nℕ の不等式を ℝ の不等式へキャスト変換して適用\n\n\npush_cast\nキャストを式の内側へ押し込む正規化\n\n\nlinarith\n線形算術ソルバ．手持ちの不等式の線形結合から結論を導く\n\n\npositivity\n正値性・非負性の自動証明\n\n\n\n\ncalc: 式変形の連鎖\ncalc |a ^ (n + 1) / ((n + 1)! : ℝ)|\n    = |a| / ((n : ℝ) + 1) * (|a| ^ n / n !) := by ...\n  _ ≤ 1 / 2 * (|a| ^ n / n !) := by ...\n  _ = 1 / 2 * |a ^ n / (n ! : ℝ)| := by ...\n\ncalc: 数学の答案の「式変形の連鎖」をそのまま書ける構文．各ステップの正当化を := by ... で個別に与える\n第1式: \\(|x_{n+1}| = \\frac{|a|}{n+1}\\cdot\\frac{|a|^n}{n!}\\) と分解（abs_div, abs_pow, pow_succ, field_simp）\n第2式: 核心の評価．\\(2|a| \\leq n+1\\) から \\(\\frac{|a|}{n+1} \\leq \\frac{1}{2}\\) を導く（div_le_iff₀ で分母を払い linarith）\n第3式: ゴールの右辺の形に戻す\nrw: Rewriteコマンド, \\(A = B\\) ならば，恒等式より，\\(A\\) を \\(B\\) に置き換える操作\n\nStep 2: 比判定法\nhave hsum : Summable (fun n ↦ a ^ n / n ! : ℕ → ℝ) :=\n  summable_of_ratio_norm_eventually_le (by norm_num) hratio\n\nsummable_of_ratio_norm_eventually_le: 比判定法（ratio test）．「ある \\(r &lt; 1\\) が存在して十分大きい \\(n\\) で \\(\\|x_{n+1}\\| \\leq r\\|x_n\\|\\) ならば \\(\\sum x_n\\) は収束」\n(by norm_num): \\(1/2 &lt; 1\\) を数値計算で証明\n\nStep 3: 結論\nexact hsum.tendsto_atTop_zero\n\nSummable.tendsto_atTop_zero: 収束級数の一般項は \\(0\\) に収束する（収束級数の必要条件）"
+  },
+  {
+    "objectID": "posts/2026-08-03-sequence-convergence/index.html#sec-exp-taylor",
+    "href": "posts/2026-08-03-sequence-convergence/index.html#sec-exp-taylor",
+    "title": "\\(a^n/ n!\\) は収束するか？",
+    "section": "指数関数のテイラー展開との関係",
+    "text": "指数関数のテイラー展開との関係\n\nDefinition 1 指数関数のマクローリン展開\n\\[\n\\exp(x) = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots = \\sum_{n=0}\\frac{x^n}{n!}\n\\]\n\n一般に，級数 \\(\\sum_{n=1}^\\infty a_n\\) が収束するとき，一般項は \\(a_n\\to 0\\) となります．指数関数のマクローリン展開よりRHSが \\(\\exp(x)\\) に収束することに着目すると，\n\\[\n\\lim_{n\\to\\infty} \\frac{x^n}{n!} = 0\n\\]\nであることがわかります．\nこの議論もそのまま Lean に翻訳できます．級数 \\(\\sum_n x^n/n!\\) の収束は Real.summable_pow_div_factorial として Mathlib に登録されているので，「収束級数の一般項は \\(0\\) に収束する」（Summable.tendsto_atTop_zero）を適用するだけです．\n\n\nコード\nimport Mathlib\n\nopen Filter Topology\nopen scoped Nat\n\nexample (a : ℝ) : Tendsto (fun n ↦ a ^ n / n ! : ℕ → ℝ) atTop (𝓝 0) :=\n  (Real.summable_pow_div_factorial a).tendsto_atTop_zero\n\n\n\n\n\n\n\n\n警告逆は成り立たない\n\n\n\n\\[\n\\sum_{n=1}^\\infty\\frac{1}{n} = 1 + \\frac{1}{2}+ \\frac{1}{3} + \\cdots = \\infty\n\\]"
+  },
+  {
+    "objectID": "posts/2026-08-03-sequence-convergence/index.html#references",
+    "href": "posts/2026-08-03-sequence-convergence/index.html#references",
+    "title": "\\(a^n/ n!\\) は収束するか？",
+    "section": "References",
+    "text": "References\n\ndoes-the-sequence-an-n-converge"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Regmonkey Math Blog",
+    "section": "",
+    "text": "last-commit\n\n\n\n\n\n\n\n\n   \n    \n    \n      並び替え\n      デフォルト\n      \n        日付 - 日付（昇順）\n      \n      \n        日付 - 日付（降順）\n      \n      \n        題名\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n日付\n\n\n\n題名\n\n\n\n分類\n\n\n\n読了目安\n\n\n\n\n\n\n\n\n2026-08-03\n\n\n\\(a^n/ n!\\) は収束するか？\n\n\n数列\n\n\n6 分\n\n\n\n\n\n\n一致なし"
+  },
+  {
+    "objectID": "docs/COMMITRULES.html",
+    "href": "docs/COMMITRULES.html",
+    "title": "Commit Rules",
+    "section": "",
+    "text": "This project follows the Conventional Commits specification.\nA consistent commit history makes the project easier to read, enables automated changelog generation, and clarifies the intent of every change.\n\n\n\n&lt;type&gt;(&lt;scope&gt;): &lt;description&gt;   ← single line, mandatory\n\n[optional body]\n\n[optional footer(s)]\n\nThe header is the first line and is mandatory — it is always a single line.\nThe scope is optional.\nA blank line separates the header from the body, and the body from the footer.\n\n\n\nfeat(parser): add support for nested config blocks\n\nThe parser now recurses into nested tables so that deeply\nstructured pyproject.toml files are read correctly.\n\nCloses #42\n\n\n\n\nThe &lt;type&gt; describes the kind of change and must be one of the following:\n\n\n\n\n\n\n\nType\nDescription\n\n\n\n\nfeat\nA new feature\n\n\nfix\nA bug fix\n\n\ndocs\nDocumentation-only changes\n\n\nstyle\nChanges that do not affect meaning (formatting, whitespace, etc.)\n\n\nrefactor\nA code change that neither fixes a bug nor adds a feature\n\n\nperf\nA code change that improves performance\n\n\ntest\nAdding missing tests or correcting existing tests\n\n\nbuild\nChanges to the build system or external deps (e.g. uv, pyproject)\n\n\nci\nChanges to CI configuration files and scripts\n\n\nchore\nOther changes that don’t modify src or test files\n\n\nrevert\nReverts a previous commit\n\n\n\n\n\n\nThe &lt;scope&gt; is optional and provides additional context about the section of the codebase affected, e.g. feat(glossary):, fix(quarto):, docs(commitrules):. Use a short, lowercase noun. Omit the scope when the change is global.\n\n\n\n\nKeep the description on a single line — never wrap it onto multiple lines.\nUse the imperative, present tense: “add”, not “added” or “adds”.\nDo not capitalize the first letter.\nDo not end with a period.\nKeep the header concise — aim for 50 characters or fewer, and a hard limit of 72.\nIf more explanation is needed, put it in the body, not the description.\n\n\n\n\n\nOptional. Use it to explain what and why, not how.\nWrap lines at 72 characters.\nSeparate from the header with one blank line.\n\n\n\n\n\nOptional. Used for metadata such as issue references and breaking changes.\nReference issues with Closes #&lt;id&gt;, Fixes #&lt;id&gt;, or Refs #&lt;id&gt;.\n\n\n\nA breaking change is indicated either by appending a ! after the type/scope, or by a BREAKING CHANGE: footer (or both).\nfeat(api)!: drop support for Python 3.9\n\nBREAKING CHANGE: the minimum supported Python version is now 3.10.\n\n\n\n\nfeat:     a new feature\nfix:      a bug fix\ndocs:     documentation only\nstyle:    formatting, no code change\nrefactor: code change, no feature/fix\nperf:     performance improvement\ntest:     adding or fixing tests\nbuild:    build system or dependencies\nci:       CI configuration\nchore:    maintenance / tooling\nrevert:   revert a previous commit"
+  },
+  {
+    "objectID": "docs/COMMITRULES.html#commit-message-format",
+    "href": "docs/COMMITRULES.html#commit-message-format",
+    "title": "Commit Rules",
+    "section": "",
+    "text": "&lt;type&gt;(&lt;scope&gt;): &lt;description&gt;   ← single line, mandatory\n\n[optional body]\n\n[optional footer(s)]\n\nThe header is the first line and is mandatory — it is always a single line.\nThe scope is optional.\nA blank line separates the header from the body, and the body from the footer.\n\n\n\nfeat(parser): add support for nested config blocks\n\nThe parser now recurses into nested tables so that deeply\nstructured pyproject.toml files are read correctly.\n\nCloses #42"
+  },
+  {
+    "objectID": "docs/COMMITRULES.html#type",
+    "href": "docs/COMMITRULES.html#type",
+    "title": "Commit Rules",
+    "section": "",
+    "text": "The &lt;type&gt; describes the kind of change and must be one of the following:\n\n\n\n\n\n\n\nType\nDescription\n\n\n\n\nfeat\nA new feature\n\n\nfix\nA bug fix\n\n\ndocs\nDocumentation-only changes\n\n\nstyle\nChanges that do not affect meaning (formatting, whitespace, etc.)\n\n\nrefactor\nA code change that neither fixes a bug nor adds a feature\n\n\nperf\nA code change that improves performance\n\n\ntest\nAdding missing tests or correcting existing tests\n\n\nbuild\nChanges to the build system or external deps (e.g. uv, pyproject)\n\n\nci\nChanges to CI configuration files and scripts\n\n\nchore\nOther changes that don’t modify src or test files\n\n\nrevert\nReverts a previous commit"
+  },
+  {
+    "objectID": "docs/COMMITRULES.html#scope",
+    "href": "docs/COMMITRULES.html#scope",
+    "title": "Commit Rules",
+    "section": "",
+    "text": "The &lt;scope&gt; is optional and provides additional context about the section of the codebase affected, e.g. feat(glossary):, fix(quarto):, docs(commitrules):. Use a short, lowercase noun. Omit the scope when the change is global."
+  },
+  {
+    "objectID": "docs/COMMITRULES.html#description",
+    "href": "docs/COMMITRULES.html#description",
+    "title": "Commit Rules",
+    "section": "",
+    "text": "Keep the description on a single line — never wrap it onto multiple lines.\nUse the imperative, present tense: “add”, not “added” or “adds”.\nDo not capitalize the first letter.\nDo not end with a period.\nKeep the header concise — aim for 50 characters or fewer, and a hard limit of 72.\nIf more explanation is needed, put it in the body, not the description."
+  },
+  {
+    "objectID": "docs/COMMITRULES.html#body",
+    "href": "docs/COMMITRULES.html#body",
+    "title": "Commit Rules",
+    "section": "",
+    "text": "Optional. Use it to explain what and why, not how.\nWrap lines at 72 characters.\nSeparate from the header with one blank line."
+  },
+  {
+    "objectID": "docs/COMMITRULES.html#footer",
+    "href": "docs/COMMITRULES.html#footer",
+    "title": "Commit Rules",
+    "section": "",
+    "text": "Optional. Used for metadata such as issue references and breaking changes.\nReference issues with Closes #&lt;id&gt;, Fixes #&lt;id&gt;, or Refs #&lt;id&gt;.\n\n\n\nA breaking change is indicated either by appending a ! after the type/scope, or by a BREAKING CHANGE: footer (or both).\nfeat(api)!: drop support for Python 3.9\n\nBREAKING CHANGE: the minimum supported Python version is now 3.10."
+  },
+  {
+    "objectID": "docs/COMMITRULES.html#quick-reference",
+    "href": "docs/COMMITRULES.html#quick-reference",
+    "title": "Commit Rules",
+    "section": "",
+    "text": "feat:     a new feature\nfix:      a bug fix\ndocs:     documentation only\nstyle:    formatting, no code change\nrefactor: code change, no feature/fix\nperf:     performance improvement\ntest:     adding or fixing tests\nbuild:    build system or dependencies\nci:       CI configuration\nchore:    maintenance / tooling\nrevert:   revert a previous commit"
+  }
+]

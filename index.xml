@@ -1,0 +1,698 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>regmonkey math blog</title>
+<link>https://ryonakagami.github.io/regmonkey-math-blog/</link>
+<atom:link href="https://ryonakagami.github.io/regmonkey-math-blog/index.xml" rel="self" type="application/rss+xml"/>
+<description>Lean4を用いた数学ブログ</description>
+<generator>quarto-1.9.36</generator>
+<lastBuildDate>Sun, 02 Aug 2026 15:00:00 GMT</lastBuildDate>
+<item>
+  <title>\(a^n/ n!\) は収束するか？</title>
+  <dc:creator>Ryo Nakagami</dc:creator>
+  <link>https://ryonakagami.github.io/regmonkey-math-blog/posts/2026-08-03-sequence-convergence/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<section id="問題" class="level2">
+<h2 class="anchored" data-anchor-id="問題">問題</h2>
+<div id="exr-" class="custom_problem blog-custom-border theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1</strong></span> <br> 任意の実数 <img src="https://latex.codecogs.com/png.latex?a%20%5Cin%20%5Cmathbb%20R"> に対して</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Clim_%7Bn%5Cto%5Cinfty%7D%5Cfrac%7Ba%5En%7D%7Bn!%7D=0%0A"></p>
+</div>
+</section>
+<section id="証明-1" class="level2">
+<h2 class="anchored" data-anchor-id="証明-1">証明 1</h2>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ax_n%20=%20%5Cfrac%7Ba%5En%7D%7Bn!%7D%0A"></p>
+<p>と定義すると，</p>
+<div class="math display" style="overflow: auto">
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign%7D%0A%5Cfrac%7Bx_%7Bn+1%7D%7D%7Bx_n%7D%0A%20%20&amp;=%20%5Cfrac%7Ba%5E%7Bn+1%7D/(n+1)!%7D%7Ba%5E%7Bn%7D/n!%7D%5C%5C%0A%20%20&amp;=%20%5Cfrac%7Ba%7D%7Bn+1%7D%0A%5Cend%7Balign%7D%0A"></p>
+</div>
+<p>ここで，<img src="https://latex.codecogs.com/png.latex?N%20%5Cgeq%202%20%7Ca%7C"> となるようにすると，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cleft%7C%5Cfrac%7Bx_%7Bn+1%7D%7D%7Bx_n%7D%5Cright%7C%20%5Cleq%20%5Cfrac%7B1%7D%7B2%7D%20%5Cqquad%20%5Cforall%20n%20%5Cgeq%20N%0A"></p>
+<p>したがって，任意の <img src="https://latex.codecogs.com/png.latex?k%5Cge0"> に対して</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%7Cx_%7BN+k%7D%7C%0A%5Cle%0A%5Cleft(%5Cfrac12%5Cright)%5Ek%0A%7Cx_N%7C%0A"></p>
+<p>RHSは <img src="https://latex.codecogs.com/png.latex?k%5Cto%5Cinfty"> で <img src="https://latex.codecogs.com/png.latex?0"> に収束するので，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Clim_%7Bn%5Cto%5Cinfty%7Dx_n=0.%0A"></p>
+</section>
+<section id="証明-2-ダランベールの収束判定法比判定法-ratio-test" class="level2">
+<h2 class="anchored" data-anchor-id="証明-2-ダランベールの収束判定法比判定法-ratio-test">証明 2: ダランベールの収束判定法(比判定法, Ratio Test)</h2>
+<p>証明2では，次の2つの定理を用いる．</p>
+<div id="thm-ratio-test" class="custom_problem blog-custom-border theorem">
+<p><span class="theorem-title"><strong>Theorem 1</strong></span> <span class="def-title">ダランベールの収束判定法(比判定法, Ratio Test)</span></p>
+<p>級数 <img src="https://latex.codecogs.com/png.latex?%5Cdisplaystyle%5Csum_%7Bn=0%7D%5E%7B%5Cinfty%7Dx_n"> について，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Clim_%7Bn%5Cto%5Cinfty%7D%0A%5Cleft%7C%0A%5Cfrac%7Bx_%7Bn+1%7D%7D%7Bx_n%7D%0A%5Cright%7C%0A=L%0A"></p>
+<p>が存在し，<img src="https://latex.codecogs.com/png.latex?L%3C1"> ならば，<img src="https://latex.codecogs.com/png.latex?%5Cdisplaystyle%5Csum_%7Bn=0%7D%5E%7B%5Cinfty%7Dx_n"> は絶対収束する．</p>
+</div>
+<div id="thm-term-zero" class="custom_problem blog-custom-border theorem">
+<p><span class="theorem-title"><strong>Theorem 2</strong></span> <span class="def-title">収束級数の一般項は <img src="https://latex.codecogs.com/png.latex?0"> に収束する</span></p>
+<p>級数 <img src="https://latex.codecogs.com/png.latex?%5Cdisplaystyle%5Csum_%7Bn=0%7D%5E%7B%5Cinfty%7Dx_n"> が収束するならば，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Clim_%7Bn%5Cto%5Cinfty%7Dx_n=0%0A"></p>
+<p>である．これは級数収束の必要条件である．</p>
+</div>
+<p><strong>Step 1: Ratio Test の適用</strong></p>
+<p>級数</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Csum_%7Bn=0%7D%5E%7B%5Cinfty%7Dx_n%0A%5Cqquad%0Ax_n=%5Cfrac%7Ba%5En%7D%7Bn!%7D%0A"></p>
+<p>を考える．比を計算すると，</p>
+<div class="math display" style="overflow: auto">
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cleft%7C%0A%5Cfrac%7Bx_%7Bn+1%7D%7D%7Bx_n%7D%0A%5Cright%7C%0A=%0A%5Cleft%7C%0A%5Cfrac%7Ba%5E%7Bn+1%7D/(n+1)!%7D%7Ba%5E%7Bn%7D/n!%7D%0A%5Cright%7C%0A=%0A%5Cfrac%7B%7Ca%7C%7D%7Bn+1%7D%0A"></p>
+</div>
+<p>であり，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Clim_%7Bn%5Cto%5Cinfty%7D%0A%5Cfrac%7B%7Ca%7C%7D%7Bn+1%7D%0A=%0A0%3C1%0A"></p>
+<p>である．よって Theorem&nbsp;1 より，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Csum_%7Bn=0%7D%5E%7B%5Cinfty%7D%5Cfrac%7Ba%5En%7D%7Bn!%7D%0A"></p>
+<p>は絶対収束する．ここまでが Ratio Test の適用である．</p>
+<p><strong>Step 2: 一般項の収束</strong></p>
+<p>級数 <img src="https://latex.codecogs.com/png.latex?%5Cdisplaystyle%5Csum_%7Bn=0%7D%5E%7B%5Cinfty%7D%5Cfrac%7Ba%5En%7D%7Bn!%7D"> が収束するので，Theorem&nbsp;2 より</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Clim_%7Bn%5Cto%5Cinfty%7D%5Cfrac%7Ba%5En%7D%7Bn!%7D=0%0A"></p>
+<p>が得られる．したがって示された．</p>
+<p>論理の流れをまとめると，次のようになる．</p>
+<div class="math display" style="overflow: auto">
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign*%7D%0A&amp;%5Cleft%7C%5Cfrac%7Bx_%7Bn+1%7D%7D%7Bx_n%7D%5Cright%7C%20%5Cto%200%20%3C%201%5C%5C%5B3pt%5D%0A&amp;%5Cqquad%5CDownarrow%20%5Cquad%20%5Ctext%7B(Theorem%201:%20Ratio%20Test)%7D%5C%5C%5B3pt%5D%0A&amp;%5Csum_%7Bn=0%7D%5E%7B%5Cinfty%7Dx_n%20%5C%20%5Ctext%7B%E3%81%AF%E5%8F%8E%E6%9D%9F%7D%5C%5C%5B3pt%5D%0A&amp;%5Cqquad%5CDownarrow%20%5Cquad%20%5Ctext%7B(Theorem%202:%20%E5%8F%8E%E6%9D%9F%E7%B4%9A%E6%95%B0%E3%81%AE%E4%B8%80%E8%88%AC%E9%A0%85%E3%81%AF%20%7D%200%20%5Ctext%7B)%7D%5C%5C%5B3pt%5D%0A&amp;x_n%20%5Cto%200%0A%5Cend%7Balign*%7D%0A"></p>
+</div>
+<section id="leanを用いた証明" class="level3">
+<h3 class="anchored" data-anchor-id="leanを用いた証明">Leanを用いた証明</h3>
+<p>上の証明を Lean 4 + <a href="https://leanprover-community.github.io/mathlib4_docs/">Mathlib</a> で形式化します．</p>
+<div class="custom_problem blog-custom-border">
+<p><span class="def-title-no-before">手順</span></p>
+<ol type="1">
+<li><strong>Step 1</strong>（<code>hratio</code>）：<img src="https://latex.codecogs.com/png.latex?n%20%5Cge%20%5Clceil%202%7Ca%7C%20%5Crceil"> ならば <img src="https://latex.codecogs.com/png.latex?%7Cx_%7Bn+1%7D%7C%20%5Cle%20%5Cfrac%7B1%7D%7B2%7D%7Cx_n%7C"></li>
+<li><strong>Step 2</strong>（<code>hsum</code>）：比が最終的に <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B1%7D%7B2%7D%20%3C%201"> で抑えられるので，ダランベールの収束判定法 <code>summable_of_ratio_norm_eventually_le</code> により級数 <img src="https://latex.codecogs.com/png.latex?%5Csum_n%20a%5En/n!"> は収束</li>
+<li><strong>Step 3</strong>：収束級数の一般項は <img src="https://latex.codecogs.com/png.latex?0"> に収束する（<code>Summable.tendsto_atTop_zero</code>）</li>
+</ol>
+<p>という流れ</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-overflow="wrap" data-code-fold="show" style="background: #f1f3f5;"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb1-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">import</span> Mathlib</span>
+<span id="cb1-2"></span>
+<span id="cb1-3"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">open</span> Filter Topology</span>
+<span id="cb1-4"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">open</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">scoped</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Nat</span></span>
+<span id="cb1-5"></span>
+<span id="cb1-6"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">namespace</span> RegmonkeyMath</span>
+<span id="cb1-7"></span>
+<span id="cb1-8"><span class="do" style="color: #5E5E5E;
+background-color: null;
+font-style: italic;">/-- 任意の実数 `a` に対して `aⁿ/n!` は `0` に収束する． -/</span></span>
+<span id="cb1-9"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">theorem</span> my_tendsto_pow_div_factorial_atTop (a : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) :</span>
+<span id="cb1-10">    Tendsto (<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">fun</span> n ↦ a ^ n / n ! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℕ</span> → <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) atTop (𝓝 <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb1-11">  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-- Step 1: n ≥ ⌈2|a|⌉ ならば |x_{n+1}| ≤ (1/2)|x_n|</span></span>
+<span id="cb1-12">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> hratio : <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">∀ᶠ</span> n <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> atTop,</span>
+<span id="cb1-13">      ‖a ^ (n + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) / ((n + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>)‖ ≤ <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> / <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * ‖a ^ n / (n ! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>)‖ := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb1-14">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter_upwards</span> [eventually_ge_atTop ⌈<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a|⌉₊] <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">with</span> n hn</span>
+<span id="cb1-15">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-- n ≥ ⌈2|a|⌉ から 2|a| ≤ n + 1 を取り出す</span></span>
+<span id="cb1-16">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> h2a : <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a| ≤ (n : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb1-17">      <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> h₁ : <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a| ≤ (⌈<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a|⌉₊ : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) := <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Nat</span>.le_ceil _</span>
+<span id="cb1-18">      <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> h₂ : ((⌈<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a|⌉₊ : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℕ</span>) : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) ≤ n := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exact_mod_cast</span> hn</span>
+<span id="cb1-19">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">linarith</span></span>
+<span id="cb1-20">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">--- (n+1)! = (n+1)n!</span></span>
+<span id="cb1-21">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> hfac : ((n + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) = ((n : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) * n ! := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb1-22">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rw</span> [<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Nat</span>.factorial_succ]; <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">push_cast</span>; <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ring</span></span>
+<span id="cb1-23">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">--- 分母 n+1 が正であること</span></span>
+<span id="cb1-24">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> hn1 : (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span> : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) &lt; (n : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">positivity</span></span>
+<span id="cb1-25">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rw</span> [<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Real</span>.norm_eq_abs, <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Real</span>.norm_eq_abs]</span>
+<span id="cb1-26">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">calc</span> |a ^ (n + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) / ((n + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>)|</span>
+<span id="cb1-27">        = |a| / ((n : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) * (|a| ^ n / n !) := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb1-28">          <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rw</span> [abs_div, abs_pow, <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Nat</span>.abs_cast, hfac, pow_succ]</span>
+<span id="cb1-29">          <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">field_simp</span></span>
+<span id="cb1-30">      _ ≤ <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> / <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * (|a| ^ n / n !) := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb1-31">          <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> h : |a| / ((n : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) ≤ <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> / <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb1-32">            <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rw</span> [div_le_iff₀ hn1]</span>
+<span id="cb1-33">            <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">linarith</span></span>
+<span id="cb1-34">          <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exact</span> mul_le_mul_of_nonneg_right h (<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">positivity</span>)</span>
+<span id="cb1-35">      _ = <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> / <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a ^ n / (n ! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>)| := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb1-36">          <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rw</span> [abs_div, abs_pow, <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Nat</span>.abs_cast]</span>
+<span id="cb1-37">  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-- Step 2: 比判定法により級数 Σ aⁿ/n! は収束する</span></span>
+<span id="cb1-38">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> hsum : Summable (<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">fun</span> n ↦ a ^ n / n ! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℕ</span> → <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) :=</span>
+<span id="cb1-39">    summable_of_ratio_norm_eventually_le (<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">norm_num</span>) hratio</span>
+<span id="cb1-40">  <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-- Step 3: 収束級数の一般項は 0 に収束する</span></span>
+<span id="cb1-41">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exact</span> hsum.tendsto_atTop_zero</span>
+<span id="cb1-42"></span>
+<span id="cb1-43"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">end</span> RegmonkeyMath</span></code></pre></div></div>
+</section>
+<section id="leanコード解説" class="level3">
+<h3 class="anchored" data-anchor-id="leanコード解説">Leanコード解説</h3>
+<p><span class="mini-section">主張の宣言</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb2-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">theorem</span> my_tendsto_pow_div_factorial_atTop (a : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) :</span>
+<span id="cb2-2">    Tendsto (<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">fun</span> n ↦ a ^ n / n ! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℕ</span> → <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) atTop (𝓝 <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span></code></pre></div></div>
+<ul>
+<li><code>theorem</code> コマンド: 証明したい命題を定義するコマンド</li>
+<li><code>example</code> コマンドを用いてもよい（あとで参照することはできなくなる）</li>
+</ul>
+<p><span class="mini-section"><code>Tendsto</code> コマンド</span></p>
+<div class="no-border-top-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>書き方</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Tendsto f atTop (𝓝 L)</code></td>
+<td><img src="https://latex.codecogs.com/png.latex?%5Clim_%7Bn%5Cto%5Cinfty%7Df(n)=L"></td>
+</tr>
+<tr class="even">
+<td><code>Tendsto f atTop atTop</code></td>
+<td><img src="https://latex.codecogs.com/png.latex?f(n)%5Cto+%5Cinfty">（発散）</td>
+</tr>
+<tr class="odd">
+<td><code>Tendsto f (𝓝 c) (𝓝 L)</code></td>
+<td><img src="https://latex.codecogs.com/png.latex?%5Clim_%7Bx%5Cto%20c%7Df(x)=L"></td>
+</tr>
+<tr class="even">
+<td><code>Tendsto f (𝓝[&gt;] c) (𝓝 L)</code></td>
+<td>右極限 <img src="https://latex.codecogs.com/png.latex?%5Clim_%7Bx%5Cto%20c%5E+%7Df(x)=L"></td>
+</tr>
+<tr class="odd">
+<td><code>Tendsto f atBot (𝓝 L)</code></td>
+<td><img src="https://latex.codecogs.com/png.latex?%5Clim_%7Bx%5Cto-%5Cinfty%7Df(x)=L"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="mini-section"><code>atTop</code> と <code>𝓝 0</code></span></p>
+<ul>
+<li><code>atTop</code>: 「十分大きいところ」を表すフィルタ．「ある <img src="https://latex.codecogs.com/png.latex?N"> 以上の要素をすべて含む集合」の集まりとして定義される</li>
+<li><code>𝓝 0</code>: 点 <img src="https://latex.codecogs.com/png.latex?0"> の近傍全体の集まり（近傍フィルタ）．<img src="https://latex.codecogs.com/png.latex?%5Cvarepsilon">-論法の「任意の <img src="https://latex.codecogs.com/png.latex?%5Cvarepsilon%20%3E%200">」をひとつのオブジェクトに束ねたもの</li>
+<li><code>Tendsto f atTop (𝓝 0)</code> を展開すると <img src="https://latex.codecogs.com/png.latex?%5Cforall%20%5Cvarepsilon%20%3E%200,%5C%20%5Cexists%20N,%5C%20%5Cforall%20n%20%5Cgeq%20N,%5C%20%7Cf(n)%7C%20%3C%20%5Cvarepsilon"> と同値</li>
+</ul>
+<p><span class="mini-section"><code>filter_upwards</code>: eventually の具体化</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter_upwards</span> [eventually_ge_atTop ⌈<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a|⌉₊] <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">with</span> n hn</span></code></pre></div></div>
+<ul>
+<li><code>eventually_ge_atTop ⌈2|a|⌉₊</code>: 「いずれ <img src="https://latex.codecogs.com/png.latex?n%20%5Cgeq%20%5Clceil%202%7Ca%7C%20%5Crceil"> になる」という事実</li>
+<li><code>filter_upwards [...] with n hn</code>: 「以降 <img src="https://latex.codecogs.com/png.latex?n%20%5Cgeq%20%5Clceil%202%7Ca%7C%20%5Crceil"> を満たす <img src="https://latex.codecogs.com/png.latex?n"> をひとつ固定して示せばよい」とゴールを変換し，仮定 <code>hn : ⌈2 * |a|⌉₊ ≤ n</code> を得る</li>
+<li><code>⌈·⌉₊</code>: 自然数への切り上げ（<code>Nat.ceil</code>）</li>
+</ul>
+<p><span class="mini-section">キャスト処理</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb4-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> h2a : <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a| ≤ (n : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span></span>
+<span id="cb4-2">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> h₁ : <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a| ≤ (⌈<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a|⌉₊ : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) := <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Nat</span>.le_ceil _</span>
+<span id="cb4-3">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> h₂ : ((⌈<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a|⌉₊ : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℕ</span>) : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) ≤ n := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exact_mod_cast</span> hn</span>
+<span id="cb4-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">linarith</span></span></code></pre></div></div>
+<p>不等式の鎖 <img src="https://latex.codecogs.com/png.latex?2%7Ca%7C%20%5Cleq%20%5Clceil%202%7Ca%7C%20%5Crceil%20%5Cleq%20n%20%5Cleq%20n+1"> を構成している．</p>
+<div class="no-border-top-table">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>タクティク / 補題</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nat.le_ceil</code></td>
+<td>実数はその切り上げ以下</td>
+</tr>
+<tr class="even">
+<td><code>exact_mod_cast</code></td>
+<td><code>ℕ</code> の不等式を <code>ℝ</code> の不等式へキャスト変換して適用</td>
+</tr>
+<tr class="odd">
+<td><code>push_cast</code></td>
+<td>キャストを式の内側へ押し込む正規化</td>
+</tr>
+<tr class="even">
+<td><code>linarith</code></td>
+<td>線形算術ソルバ．手持ちの不等式の線形結合から結論を導く</td>
+</tr>
+<tr class="odd">
+<td><code>positivity</code></td>
+<td>正値性・非負性の自動証明</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="mini-section"><code>calc</code>: 式変形の連鎖</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb5-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">calc</span> |a ^ (n + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) / ((n + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>)|</span>
+<span id="cb5-2">    = |a| / ((n : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) + <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) * (|a| ^ n / n !) := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> ...</span>
+<span id="cb5-3">  _ ≤ <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> / <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * (|a| ^ n / n !) := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> ...</span>
+<span id="cb5-4">  _ = <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> / <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> * |a ^ n / (n ! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>)| := <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> ...</span></code></pre></div></div>
+<ul>
+<li><code>calc</code>: 数学の答案の「式変形の連鎖」をそのまま書ける構文．各ステップの正当化を <code>:= by ...</code> で個別に与える</li>
+<li>第1式: <img src="https://latex.codecogs.com/png.latex?%7Cx_%7Bn+1%7D%7C%20=%20%5Cfrac%7B%7Ca%7C%7D%7Bn+1%7D%5Ccdot%5Cfrac%7B%7Ca%7C%5En%7D%7Bn!%7D"> と分解（<code>abs_div</code>, <code>abs_pow</code>, <code>pow_succ</code>, <code>field_simp</code>）</li>
+<li>第2式: 核心の評価．<img src="https://latex.codecogs.com/png.latex?2%7Ca%7C%20%5Cleq%20n+1"> から <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%7Ca%7C%7D%7Bn+1%7D%20%5Cleq%20%5Cfrac%7B1%7D%7B2%7D"> を導く（<code>div_le_iff₀</code> で分母を払い <code>linarith</code>）</li>
+<li>第3式: ゴールの右辺の形に戻す</li>
+<li><code>rw</code>: Rewriteコマンド, <img src="https://latex.codecogs.com/png.latex?A%20=%20B"> ならば，恒等式より，<img src="https://latex.codecogs.com/png.latex?A"> を <img src="https://latex.codecogs.com/png.latex?B"> に置き換える操作</li>
+</ul>
+<p><span class="mini-section">Step 2: 比判定法</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb6-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">have</span> hsum : Summable (<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">fun</span> n ↦ a ^ n / n ! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℕ</span> → <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) :=</span>
+<span id="cb6-2">  summable_of_ratio_norm_eventually_le (<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">by</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">norm_num</span>) hratio</span></code></pre></div></div>
+<ul>
+<li><code>summable_of_ratio_norm_eventually_le</code>: 比判定法（ratio test）．「ある <img src="https://latex.codecogs.com/png.latex?r%20%3C%201"> が存在して十分大きい <img src="https://latex.codecogs.com/png.latex?n"> で <img src="https://latex.codecogs.com/png.latex?%5C%7Cx_%7Bn+1%7D%5C%7C%20%5Cleq%20r%5C%7Cx_n%5C%7C"> ならば <img src="https://latex.codecogs.com/png.latex?%5Csum%20x_n"> は収束」</li>
+<li><code>(by norm_num)</code>: <img src="https://latex.codecogs.com/png.latex?1/2%20%3C%201"> を数値計算で証明</li>
+</ul>
+<p><span class="mini-section">Step 3: 結論</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exact</span> hsum.tendsto_atTop_zero</span></code></pre></div></div>
+<ul>
+<li><code>Summable.tendsto_atTop_zero</code>: 収束級数の一般項は <img src="https://latex.codecogs.com/png.latex?0"> に収束する（収束級数の必要条件）</li>
+</ul>
+</section>
+</section>
+<section id="sec-exp-taylor" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exp-taylor">指数関数のテイラー展開との関係</h2>
+<div id="def-" class="custom_problem blog-custom-border theorem definition">
+<p><span class="theorem-title"><strong>Definition 1</strong></span> <span class="def-title">指数関数のマクローリン展開</span></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cexp(x)%20=%201%20+%20x%20+%20%5Cfrac%7Bx%5E2%7D%7B2!%7D%20+%20%5Cfrac%7Bx%5E3%7D%7B3!%7D%20+%20%5Ccdots%20=%20%5Csum_%7Bn=0%7D%5Cfrac%7Bx%5En%7D%7Bn!%7D%0A"></p>
+</div>
+<p>一般に，級数 <img src="https://latex.codecogs.com/png.latex?%5Csum_%7Bn=1%7D%5E%5Cinfty%20a_n"> が収束するとき，一般項は <img src="https://latex.codecogs.com/png.latex?a_n%5Cto%200"> となります．指数関数のマクローリン展開よりRHSが <img src="https://latex.codecogs.com/png.latex?%5Cexp(x)"> に収束することに着目すると，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Clim_%7Bn%5Cto%5Cinfty%7D%20%5Cfrac%7Bx%5En%7D%7Bn!%7D%20=%200%0A"></p>
+<p>であることがわかります．</p>
+<p>この議論もそのまま Lean に翻訳できます．級数 <img src="https://latex.codecogs.com/png.latex?%5Csum_n%20x%5En/n!"> の収束は <code>Real.summable_pow_div_factorial</code> として Mathlib に登録されているので，「収束級数の一般項は <img src="https://latex.codecogs.com/png.latex?0"> に収束する」（<code>Summable.tendsto_atTop_zero</code>）を適用するだけです．</p>
+<div class="cell">
+<details class="code-fold">
+<summary>コード</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb8-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">import</span> Mathlib</span>
+<span id="cb8-2"></span>
+<span id="cb8-3"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">open</span> Filter Topology</span>
+<span id="cb8-4"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">open</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">scoped</span> <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Nat</span></span>
+<span id="cb8-5"></span>
+<span id="cb8-6"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">example</span> (a : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) : Tendsto (<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">fun</span> n ↦ a ^ n / n ! : <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℕ</span> → <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">ℝ</span>) atTop (𝓝 <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) :=</span>
+<span id="cb8-7">  (<span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">Real</span>.summable_pow_div_factorial a).tendsto_atTop_zero</span></code></pre></div></div>
+</details>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>逆は成り立たない
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Csum_%7Bn=1%7D%5E%5Cinfty%5Cfrac%7B1%7D%7Bn%7D%20=%201%20+%20%5Cfrac%7B1%7D%7B2%7D+%20%5Cfrac%7B1%7D%7B3%7D%20+%20%5Ccdots%20=%20%5Cinfty%0A"></p>
+</div>
+</div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://math.stackexchange.com/questions/1672641/does-the-sequence-an-n-converge">does-the-sequence-an-n-converge</a></li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>数列</category>
+  <guid>https://ryonakagami.github.io/regmonkey-math-blog/posts/2026-08-03-sequence-convergence/</guid>
+  <pubDate>Sun, 02 Aug 2026 15:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>
