@@ -1,0 +1,22 @@
+---
+title: "Regmonkey Math Blog"
+subtitle: "Lean4実践ブログ"
+page-layout: full
+toc: false
+listing:
+  - id: All-listings
+    contents: posts
+    fields: [date, title, categories, reading-time]
+    sort: "date desc"
+    type: table
+    categories: numbered
+    feed: 
+      items: 10
+    sort-ui: true
+    filter-ui:  [title, date]
+
+title-block-banner: img/nightsky.jpg
+title-block-banner-color: "#ffffff"
+---
+
+![last-commit](https://img.shields.io/github/last-commit/RyoNakagami/regmonkey-math-blog.svg)

@@ -1,0 +1,12 @@
+meta-data:
+  repository_name: regmonkey-math-blog
+  visibility: public
+  org-name: RyoNakagami
+  tag:
+    - quarto
+    - math
+    - lean4
+    - blog
+  description: |
+    A blog about mathematical topics, using Quarto and Lean 4.
+  license: mit

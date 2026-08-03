@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language SYSTEM "language.dtd">
+<!--
+  Lean 4 syntax definition (KDE / skylighting format) for Pandoc & Quarto.
+  Registered via `syntax-definitions` in _quarto.yml so that both plain
+  ```lean blocks and knitr ```{lean} chunk echoes are highlighted.
+-->
+<language name="lean" version="1" kateversion="5.0" section="Scientific"
+          extensions="*.lean" mimetype="text/x-lean"
+          author="RyoNak" license="MIT">
+  <highlighting>
+
+    <list name="keywords">
+      <item>abbrev</item>
+      <item>at</item>
+      <item>attribute</item>
+      <item>axiom</item>
+      <item>by</item>
+      <item>calc</item>
+      <item>class</item>
+      <item>def</item>
+      <item>deriving</item>
+      <item>do</item>
+      <item>elab</item>
+      <item>else</item>
+      <item>end</item>
+      <item>example</item>
+      <item>extends</item>
+      <item>from</item>
+      <item>fun</item>
+      <item>have</item>
+      <item>if</item>
+      <item>import</item>
+      <item>in</item>
+      <item>inductive</item>
+      <item>instance</item>
+      <item>lemma</item>
+      <item>let</item>
+      <item>local</item>
+      <item>macro</item>
+      <item>macro_rules</item>
+      <item>match</item>
+      <item>mut</item>
+      <item>mutual</item>
+      <item>namespace</item>
+      <item>noncomputable</item>
+      <item>notation</item>
+      <item>opaque</item>
+      <item>open</item>
+      <item>partial</item>
+      <item>private</item>
+      <item>protected</item>
+      <item>return</item>
+      <item>scoped</item>
+      <item>section</item>
+      <item>set_option</item>
+      <item>show</item>
+      <item>structure</item>
+      <item>suffices</item>
+      <item>syntax</item>
+      <item>then</item>
+      <item>theorem</item>
+      <item>this</item>
+      <item>universe</item>
+      <item>unsafe</item>
+      <item>using</item>
+      <item>variable</item>
+      <item>where</item>
+      <item>with</item>
+      <item>∀</item>
+      <item>∀ᶠ</item>
+      <item>∀ᵐ</item>
+      <item>∃</item>
+      <item>∃ᶠ</item>
+      <item>∃ᵐ</item>
+      <item>λ</item>
+      <item>¬</item>
+    </list>
+
+    <list name="tactics">
+      <item>aesop</item>
+      <item>apply</item>
+      <item>assumption</item>
+      <item>bound</item>
+      <item>by_cases</item>
+      <item>by_contra</item>
+      <item>cases</item>
+      <item>change</item>
+      <item>congr</item>
+      <item>constructor</item>
+      <item>contradiction</item>
+      <item>convert</item>
+      <item>decide</item>
+      <item>dsimp</item>
+      <item>exact</item>
+      <item>exact_mod_cast</item>
+      <item>exfalso</item>
+      <item>ext</item>
+      <item>field_simp</item>
+      <item>filter_upwards</item>
+      <item>fin_cases</item>
+      <item>funext</item>
+      <item>gcongr</item>
+      <item>generalize</item>
+      <item>induction</item>
+      <item>interval_cases</item>
+      <item>intro</item>
+      <item>intros</item>
+      <item>left</item>
+      <item>linarith</item>
+      <item>nlinarith</item>
+      <item>norm_cast</item>
+      <item>norm_num</item>
+      <item>obtain</item>
+      <item>omega</item>
+      <item>only</item>
+      <item>polyrith</item>
+      <item>positivity</item>
+      <item>push_cast</item>
+      <item>push_neg</item>
+      <item>rcases</item>
+      <item>refine</item>
+      <item>rfl</item>
+      <item>right</item>
+      <item>ring</item>
+      <item>ring_nf</item>
+      <item>rintro</item>
+      <item>rw</item>
+      <item>rwa</item>
+      <item>simp</item>
+      <item>simp_all</item>
+      <item>simpa</item>
+      <item>specialize</item>
+      <item>split</item>
+      <item>split_ifs</item>
+      <item>subst</item>
+      <item>symm</item>
+      <item>tauto</item>
+      <item>trans</item>
+      <item>trivial</item>
+      <item>unfold</item>
+      <item>use</item>
+    </list>
+
+    <list name="types">
+      <item>Prop</item>
+      <item>Type</item>
+      <item>Sort</item>
+      <item>ℕ</item>
+      <item>ℤ</item>
+      <item>ℚ</item>
+      <item>ℝ</item>
+      <item>ℂ</item>
+      <item>Bool</item>
+      <item>Nat</item>
+      <item>Int</item>
+      <item>Rat</item>
+      <item>Real</item>
+      <item>Complex</item>
+      <item>Char</item>
+      <item>String</item>
+      <item>List</item>
+      <item>Array</item>
+      <item>Option</item>
+      <item>Set</item>
+      <item>Finset</item>
+    </list>
+
+    <list name="alerts">
+      <item>sorry</item>
+      <item>admit</item>
+      <item>stop</item>
+    </list>
+
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <DetectSpaces/>
+        <StringDetect attribute="Documentation" context="DocComment" String="/--" beginRegion="Comment"/>
+        <StringDetect attribute="Documentation" context="DocComment" String="/-!" beginRegion="Comment"/>
+        <Detect2Chars attribute="Comment" context="BlockComment" char="/" char1="-" beginRegion="Comment"/>
+        <Detect2Chars attribute="Comment" context="LineComment" char="-" char1="-"/>
+        <DetectChar attribute="String" context="String" char="&quot;"/>
+        <HlCChar attribute="Char" context="#stay"/>
+        <RegExpr attribute="Annotation" context="#stay" String="@\[[^\]]*\]"/>
+        <RegExpr attribute="Command" context="#stay" String="#[A-Za-z_][A-Za-z0-9_!?]*"/>
+        <keyword attribute="Alert" context="#stay" String="alerts"/>
+        <keyword attribute="Keyword" context="#stay" String="keywords"/>
+        <keyword attribute="Tactic" context="#stay" String="tactics"/>
+        <keyword attribute="DataType" context="#stay" String="types"/>
+        <Float attribute="Float" context="#stay"/>
+        <HlCHex attribute="BaseN" context="#stay"/>
+        <RegExpr attribute="BaseN" context="#stay" String="\b0[bB][01]+\b"/>
+        <RegExpr attribute="BaseN" context="#stay" String="\b0[oO][0-7]+\b"/>
+        <Int attribute="DecVal" context="#stay"/>
+        <DetectIdentifier/>
+      </context>
+
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop">
+      </context>
+
+      <!-- Lean block comments nest, hence the self-push on "/-" -->
+      <context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="BlockComment" char="/" char1="-"/>
+        <Detect2Chars attribute="Comment" context="#pop" char="-" char1="/" endRegion="Comment"/>
+      </context>
+
+      <context name="DocComment" attribute="Documentation" lineEndContext="#stay">
+        <Detect2Chars attribute="Documentation" context="DocComment" char="/" char1="-"/>
+        <Detect2Chars attribute="Documentation" context="#pop" char="-" char1="/" endRegion="Comment"/>
+      </context>
+
+      <context name="String" attribute="String" lineEndContext="#stay">
+        <HlCStringChar attribute="SpecialChar" context="#stay"/>
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+    </contexts>
+
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword" spellChecking="false"/>
+      <itemData name="Tactic" defStyleNum="dsFunction" spellChecking="false"/>
+      <itemData name="DataType" defStyleNum="dsDataType" spellChecking="false"/>
+      <itemData name="Command" defStyleNum="dsPreprocessor" spellChecking="false"/>
+      <itemData name="Annotation" defStyleNum="dsAttribute" spellChecking="false"/>
+      <itemData name="DecVal" defStyleNum="dsDecVal"/>
+      <itemData name="BaseN" defStyleNum="dsBaseN"/>
+      <itemData name="Float" defStyleNum="dsFloat"/>
+      <itemData name="Char" defStyleNum="dsChar"/>
+      <itemData name="SpecialChar" defStyleNum="dsSpecialChar"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+      <itemData name="Documentation" defStyleNum="dsDocumentation"/>
+      <itemData name="Alert" defStyleNum="dsAlert" spellChecking="false"/>
+    </itemDatas>
+  </highlighting>
+
+  <general>
+    <comments>
+      <comment name="singleLine" start="--"/>
+      <comment name="multiLine" start="/-" end="-/"/>
+    </comments>
+    <keywords casesensitive="1"/>
+  </general>
+</language>

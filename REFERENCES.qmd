@@ -1,0 +1,21 @@
+---
+title: "References"
+comments:
+  utterances:
+       repo: RyoNakagami/regmonkey-math-blog
+       label: discussion
+       issue-term: title
+---
+
+### オンラインコンテンツ
+
+:::{.glossary-container}
+
+```yaml
+glossary:
+  - def: <a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4">Natural Number Game</a>
+    description: |
+      自然数を自前で定義し，その基本的な性質を示すことで，Leanの使い方を学ぶオンラインチュートリアル
+```
+
+:::

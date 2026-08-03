@@ -1,0 +1,16 @@
+# options specified here will apply to all posts in this folder
+#
+# NOTE: Quarto's engine binding is per-file and ignores metadata here —
+# a post using only {lean} chunks must declare `engine: knitr` in its
+# own front matter (see _lean/README.md).
+
+# freeze computational output
+# (see https://quarto.org/docs/projects/code-execution.html#freeze)
+# freeze: true
+freeze: auto
+
+# Enable banner style title blocks
+# include CSS style for title blocks
+title-block-banner: true
+title-block-banner-color: "#ffffff"
+toc: true

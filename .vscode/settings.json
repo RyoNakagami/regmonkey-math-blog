@@ -1,0 +1,9 @@
+{
+  // Lean: 保存・編集時に空白を自動削除しない
+  "[lean4]": {
+    // ファイル末尾の空行を保存時に削除しない（ユーザー設定の files.trimFinalNewlines: true を上書き）
+    "files.trimFinalNewlines": false,
+    // Enter の自動インデントで入った空行のスペースを、他行の編集時に自動削除しない
+    "editor.trimAutoWhitespace": false
+  }
+}

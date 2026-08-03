@@ -1,0 +1,390 @@
+---
+title: "$a^n/ n!$ は収束するか？"
+author: "Ryo Nakagami"
+date: "2026-08-03"
+date-modified: "2026-08-03"
+categories: [数列]
+engine: knitr
+comments:
+  utterances:
+       repo: RyoNakagami/regmonkey-math-blog
+       label: discussion
+       issue-term: title
+---
+
+## 問題
+
+::: {#exr- .custom_problem .blog-custom-border}
+<br>
+任意の実数 $a \in \mathbb R$ に対して
+
+$$
+\lim_{n\to\infty}\frac{a^n}{n!}=0
+$$
+
+
+:::
+
+## 証明 1
+
+$$
+x_n = \frac{a^n}{n!}
+$$
+
+と定義すると，
+
+<div class="math display" style="overflow: auto">
+
+$$
+\begin{align}
+\frac{x_{n+1}}{x_n} 
+  &= \frac{a^{n+1}/(n+1)!}{a^{n}/n!}\\
+  &= \frac{a}{n+1}
+\end{align}
+$$
+
+</div>
+
+ここで，$N \geq 2 |a|$ となるようにすると，
+
+$$
+\left|\frac{x_{n+1}}{x_n}\right| \leq \frac{1}{2} \qquad \forall n \geq N 
+$$
+
+したがって，任意の $k\ge0$ に対して
+
+$$
+|x_{N+k}|
+\le
+\left(\frac12\right)^k
+|x_N|
+$$
+
+
+RHSは $k\to\infty$ で $0$ に収束するので，
+
+$$
+\lim_{n\to\infty}x_n=0.
+$$
+
+## 証明 2: ダランベールの収束判定法(比判定法, Ratio Test)
+
+証明2では，次の2つの定理を用いる．
+
+::: {#thm-ratio-test .custom_problem .blog-custom-border}
+[ダランベールの収束判定法(比判定法, Ratio Test)]{.def-title}
+
+級数 $\displaystyle\sum_{n=0}^{\infty}x_n$ について，
+
+$$
+\lim_{n\to\infty}
+\left|
+\frac{x_{n+1}}{x_n}
+\right|
+=L
+$$
+
+が存在し，$L<1$ ならば，$\displaystyle\sum_{n=0}^{\infty}x_n$ は絶対収束する．
+
+:::
+
+::: {#thm-term-zero .custom_problem .blog-custom-border}
+[収束級数の一般項は $0$ に収束する]{.def-title}
+
+級数 $\displaystyle\sum_{n=0}^{\infty}x_n$ が収束するならば，
+
+$$
+\lim_{n\to\infty}x_n=0
+$$
+
+である．これは級数収束の必要条件である．
+
+:::
+
+**Step 1: Ratio Test の適用**
+
+級数
+
+$$
+\sum_{n=0}^{\infty}x_n
+\qquad
+x_n=\frac{a^n}{n!}
+$$
+
+を考える．比を計算すると，
+
+<div class="math display" style="overflow: auto">
+
+$$
+\left|
+\frac{x_{n+1}}{x_n}
+\right|
+=
+\left|
+\frac{a^{n+1}/(n+1)!}{a^{n}/n!}
+\right|
+=
+\frac{|a|}{n+1}
+$$
+
+</div>
+
+であり，
+
+$$
+\lim_{n\to\infty}
+\frac{|a|}{n+1}
+=
+0<1
+$$
+
+である．よって @thm-ratio-test より，
+
+$$
+\sum_{n=0}^{\infty}\frac{a^n}{n!}
+$$
+
+は絶対収束する．ここまでが Ratio Test の適用である．
+
+**Step 2: 一般項の収束**
+
+級数 $\displaystyle\sum_{n=0}^{\infty}\frac{a^n}{n!}$ が収束するので，@thm-term-zero より
+
+$$
+\lim_{n\to\infty}\frac{a^n}{n!}=0
+$$
+
+が得られる．したがって示された．
+
+論理の流れをまとめると，次のようになる．
+
+<div class="math display" style="overflow: auto">
+
+$$
+\begin{align*}
+&\left|\frac{x_{n+1}}{x_n}\right| \to 0 < 1\\[3pt]
+&\qquad\Downarrow \quad \text{(Theorem 1: Ratio Test)}\\[3pt]
+&\sum_{n=0}^{\infty}x_n \ \text{は収束}\\[3pt]
+&\qquad\Downarrow \quad \text{(Theorem 2: 収束級数の一般項は } 0 \text{)}\\[3pt]
+&x_n \to 0
+\end{align*}
+$$
+
+</div>
+
+
+### Leanを用いた証明
+
+上の証明を Lean 4 + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) で形式化します．
+
+::: {.custom_problem .blog-custom-border}
+[手順]{.def-title-no-before}
+
+1. **Step 1**（`hratio`）：$n \ge \lceil 2|a| \rceil$ ならば $|x_{n+1}| \le \frac{1}{2}|x_n|$
+2. **Step 2**（`hsum`）：比が最終的に $\frac{1}{2} < 1$ で抑えられるので，ダランベールの収束判定法 `summable_of_ratio_norm_eventually_le` により級数 $\sum_n a^n/n!$ は収束
+3. **Step 3**：収束級数の一般項は $0$ に収束する（`Summable.tendsto_atTop_zero`）
+
+という流れ
+
+:::
+
+
+```{.lean code-overflow="wrap" code-fold="show"}
+import Mathlib
+
+open Filter Topology
+open scoped Nat
+
+namespace RegmonkeyMath
+
+/-- 任意の実数 `a` に対して `aⁿ/n!` は `0` に収束する． -/
+theorem my_tendsto_pow_div_factorial_atTop (a : ℝ) :
+    Tendsto (fun n ↦ a ^ n / n ! : ℕ → ℝ) atTop (𝓝 0) := by
+  -- Step 1: n ≥ ⌈2|a|⌉ ならば |x_{n+1}| ≤ (1/2)|x_n|
+  have hratio : ∀ᶠ n in atTop,
+      ‖a ^ (n + 1) / ((n + 1)! : ℝ)‖ ≤ 1 / 2 * ‖a ^ n / (n ! : ℝ)‖ := by
+    filter_upwards [eventually_ge_atTop ⌈2 * |a|⌉₊] with n hn
+    -- n ≥ ⌈2|a|⌉ から 2|a| ≤ n + 1 を取り出す
+    have h2a : 2 * |a| ≤ (n : ℝ) + 1 := by
+      have h₁ : 2 * |a| ≤ (⌈2 * |a|⌉₊ : ℝ) := Nat.le_ceil _
+      have h₂ : ((⌈2 * |a|⌉₊ : ℕ) : ℝ) ≤ n := by exact_mod_cast hn
+      linarith
+    --- (n+1)! = (n+1)n!
+    have hfac : ((n + 1)! : ℝ) = ((n : ℝ) + 1) * n ! := by
+      rw [Nat.factorial_succ]; push_cast; ring
+    --- 分母 n+1 が正であること
+    have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+    rw [Real.norm_eq_abs, Real.norm_eq_abs]
+    calc |a ^ (n + 1) / ((n + 1)! : ℝ)|
+        = |a| / ((n : ℝ) + 1) * (|a| ^ n / n !) := by
+          rw [abs_div, abs_pow, Nat.abs_cast, hfac, pow_succ]
+          field_simp
+      _ ≤ 1 / 2 * (|a| ^ n / n !) := by
+          have h : |a| / ((n : ℝ) + 1) ≤ 1 / 2 := by
+            rw [div_le_iff₀ hn1]
+            linarith
+          exact mul_le_mul_of_nonneg_right h (by positivity)
+      _ = 1 / 2 * |a ^ n / (n ! : ℝ)| := by
+          rw [abs_div, abs_pow, Nat.abs_cast]
+  -- Step 2: 比判定法により級数 Σ aⁿ/n! は収束する
+  have hsum : Summable (fun n ↦ a ^ n / n ! : ℕ → ℝ) :=
+    summable_of_ratio_norm_eventually_le (by norm_num) hratio
+  -- Step 3: 収束級数の一般項は 0 に収束する
+  exact hsum.tendsto_atTop_zero
+
+end RegmonkeyMath
+
+```
+
+
+### Leanコード解説
+
+[主張の宣言]{.mini-section}
+
+```lean
+theorem my_tendsto_pow_div_factorial_atTop (a : ℝ) :
+    Tendsto (fun n ↦ a ^ n / n ! : ℕ → ℝ) atTop (𝓝 0) := by
+```
+
+- `theorem` コマンド: 証明したい命題を定義するコマンド
+- `example` コマンドを用いてもよい（あとで参照することはできなくなる）
+
+[`Tendsto` コマンド]{.mini-section}
+
+:::: {.no-border-top-table}
+
+| 書き方 | 意味 |
+| --- | --- |
+| `Tendsto f atTop (𝓝 L)` | $\lim_{n\to\infty}f(n)=L$ |
+| `Tendsto f atTop atTop` | $f(n)\to+\infty$（発散） |
+| `Tendsto f (𝓝 c) (𝓝 L)` | $\lim_{x\to c}f(x)=L$ |
+| `Tendsto f (𝓝[>] c) (𝓝 L)` | 右極限 $\lim_{x\to c^+}f(x)=L$ |
+| `Tendsto f atBot (𝓝 L)` | $\lim_{x\to-\infty}f(x)=L$ |
+
+::::
+
+[`atTop` と `𝓝 0`]{.mini-section}
+
+- `atTop`: 「十分大きいところ」を表すフィルタ．「ある $N$ 以上の要素をすべて含む集合」の集まりとして定義される
+- `𝓝 0`: 点 $0$ の近傍全体の集まり（近傍フィルタ）．$\varepsilon$-論法の「任意の $\varepsilon > 0$」をひとつのオブジェクトに束ねたもの
+- `Tendsto f atTop (𝓝 0)` を展開すると $\forall \varepsilon > 0,\ \exists N,\ \forall n \geq N,\ |f(n)| < \varepsilon$ と同値
+
+
+[`filter_upwards`: eventually の具体化]{.mini-section}
+
+```lean
+filter_upwards [eventually_ge_atTop ⌈2 * |a|⌉₊] with n hn
+```
+
+- `eventually_ge_atTop ⌈2|a|⌉₊`: 「いずれ $n \geq \lceil 2|a| \rceil$ になる」という事実
+- `filter_upwards [...] with n hn`: 「以降 $n \geq \lceil 2|a| \rceil$ を満たす $n$ をひとつ固定して示せばよい」とゴールを変換し，仮定 `hn : ⌈2 * |a|⌉₊ ≤ n` を得る
+- `⌈·⌉₊`: 自然数への切り上げ（`Nat.ceil`）
+
+[キャスト処理]{.mini-section}
+
+```lean
+have h2a : 2 * |a| ≤ (n : ℝ) + 1 := by
+  have h₁ : 2 * |a| ≤ (⌈2 * |a|⌉₊ : ℝ) := Nat.le_ceil _
+  have h₂ : ((⌈2 * |a|⌉₊ : ℕ) : ℝ) ≤ n := by exact_mod_cast hn
+  linarith
+```
+
+不等式の鎖 $2|a| \leq \lceil 2|a| \rceil \leq n \leq n+1$ を構成している．
+
+:::: {.no-border-top-table}
+
+| タクティク / 補題 | 役割 |
+| --- | --- |
+| `Nat.le_ceil` | 実数はその切り上げ以下 |
+| `exact_mod_cast` | `ℕ` の不等式を `ℝ` の不等式へキャスト変換して適用 |
+| `push_cast` | キャストを式の内側へ押し込む正規化 |
+| `linarith` | 線形算術ソルバ．手持ちの不等式の線形結合から結論を導く |
+| `positivity` | 正値性・非負性の自動証明 |
+
+::::
+
+[`calc`: 式変形の連鎖]{.mini-section}
+
+```lean
+calc |a ^ (n + 1) / ((n + 1)! : ℝ)|
+    = |a| / ((n : ℝ) + 1) * (|a| ^ n / n !) := by ...
+  _ ≤ 1 / 2 * (|a| ^ n / n !) := by ...
+  _ = 1 / 2 * |a ^ n / (n ! : ℝ)| := by ...
+```
+
+- `calc`: 数学の答案の「式変形の連鎖」をそのまま書ける構文．各ステップの正当化を `:= by ...` で個別に与える
+- 第1式: $|x_{n+1}| = \frac{|a|}{n+1}\cdot\frac{|a|^n}{n!}$ と分解（`abs_div`, `abs_pow`, `pow_succ`, `field_simp`）
+- 第2式: 核心の評価．$2|a| \leq n+1$ から $\frac{|a|}{n+1} \leq \frac{1}{2}$ を導く（`div_le_iff₀` で分母を払い `linarith`）
+- 第3式: ゴールの右辺の形に戻す
+- `rw`: Rewriteコマンド, $A = B$ ならば，恒等式より，$A$ を $B$ に置き換える操作 
+
+[Step 2: 比判定法]{.mini-section}
+
+```lean
+have hsum : Summable (fun n ↦ a ^ n / n ! : ℕ → ℝ) :=
+  summable_of_ratio_norm_eventually_le (by norm_num) hratio
+```
+
+- `summable_of_ratio_norm_eventually_le`: 比判定法（ratio test）．「ある $r < 1$ が存在して十分大きい $n$ で $\|x_{n+1}\| \leq r\|x_n\|$ ならば $\sum x_n$ は収束」
+- `(by norm_num)`: $1/2 < 1$ を数値計算で証明
+
+[Step 3: 結論]{.mini-section}
+
+```lean
+exact hsum.tendsto_atTop_zero
+```
+
+- `Summable.tendsto_atTop_zero`: 収束級数の一般項は $0$ に収束する（収束級数の必要条件）
+
+## 指数関数のテイラー展開との関係 {#sec-exp-taylor}
+
+::: {#def- .custom_problem .blog-custom-border}
+[指数関数のマクローリン展開]{.def-title}
+
+$$
+\exp(x) = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots = \sum_{n=0}\frac{x^n}{n!}
+$$
+
+:::
+
+一般に，級数 $\sum_{n=1}^\infty a_n$ が収束するとき，一般項は $a_n\to 0$ となります．指数関数のマクローリン展開よりRHSが $\exp(x)$ に収束することに着目すると，
+
+$$
+\lim_{n\to\infty} \frac{x^n}{n!} = 0
+$$
+
+であることがわかります．
+
+この議論もそのまま Lean に翻訳できます．級数 $\sum_n x^n/n!$ の収束は `Real.summable_pow_div_factorial` として Mathlib に登録されているので，「収束級数の一般項は $0$ に収束する」（`Summable.tendsto_atTop_zero`）を適用するだけです．
+
+```{lean}
+import Mathlib
+
+open Filter Topology
+open scoped Nat
+
+example (a : ℝ) : Tendsto (fun n ↦ a ^ n / n ! : ℕ → ℝ) atTop (𝓝 0) :=
+  (Real.summable_pow_div_factorial a).tendsto_atTop_zero
+```
+
+
+::: {.callout-warning}
+## 逆は成り立たない
+
+$$
+\sum_{n=1}^\infty\frac{1}{n} = 1 + \frac{1}{2}+ \frac{1}{3} + \cdots = \infty
+$$
+
+
+:::
+
+
+
+
+
+
+
+
+References
+----------
+- [does-the-sequence-an-n-converge](https://math.stackexchange.com/questions/1672641/does-the-sequence-an-n-converge)
