@@ -21,6 +21,12 @@ quarto render         # 全体ビルド → _site/
 
 実行エンジンは knitr（`engine: knitr`）．`freeze: auto` のため，全体レンダリングは `_freeze/` のキャッシュを使い，コードの再実行は記事を単体レンダリングしたときだけ走ります．
 
+## Publish
+
+```bash
+quarto publish
+```
+
 ## Lean setup
 
 - `_lean/` に Lake プロジェクトを置き，記事ごとの Lean ソースを管理する
