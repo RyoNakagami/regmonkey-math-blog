@@ -16,7 +16,7 @@ open scoped Nat
 namespace RegmonkeyMath
 
 /-- 任意の実数 `a` に対して `aⁿ/n!` は `0` に収束する． -/
-theorem my_tendsto_pow_div_factorial_atTop (a : ℝ) :
+theorem my_tendsto_pow_div_factorial_atTop2 (a : ℝ) :
     Tendsto (fun n ↦ a ^ n / n ! : ℕ → ℝ) atTop (𝓝 0) := by
   -- Step 1: n ≥ ⌈2|a|⌉ ならば |x_{n+1}| ≤ (1/2)|x_n|
   have hratio : ∀ᶠ n in atTop,
