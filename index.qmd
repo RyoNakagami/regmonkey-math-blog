@@ -17,6 +17,6 @@ listing:
 
 title-block-banner: img/nightsky.jpg
 title-block-banner-color: "#ffffff"
+margin-header: |
+  ![](https://img.shields.io/github/last-commit/RyoNakagami/regmonkey-math-blog.svg){fig-alt="last-commit"}
 ---
-
-![last-commit](https://img.shields.io/github/last-commit/RyoNakagami/regmonkey-math-blog.svg)

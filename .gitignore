@@ -61,3 +61,17 @@ lakefile.olean
 bfg_check_list/
 
 /.quarto/
+
+# ---- Python virtual environment ----
+.venv/
+venv/
+.python-version
+
+# ---- Python bytecode / cache ----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- Linter / type checker cache ----
+.mypy_cache/
+.ruff_cache/

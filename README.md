@@ -8,8 +8,9 @@ Lean4 を用いた数学ブログ．[Quarto](https://quarto.org/) website とし
 
 | Tool | 用途 |
 | ---- | ---- |
-| Quarto (>= 1.5) | サイトのレンダリング |
+| Quarto (>= 1.10) | サイトのレンダリング |
 | R + knitr | 実行エンジン（`{r}` / `{bash}` / `{python}` via reticulate） |
+| Python 3.14 + uv | `{python}` チャンク（可視化）．`uv sync` で `.venv` を作成すると `.Rprofile` が reticulate に自動設定 |
 | elan / Lean 4 | 記事内 Lean コードの実行（執筆マシンのみ） |
 
 ## Build
