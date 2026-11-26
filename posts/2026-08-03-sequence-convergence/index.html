@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -14,10 +14,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -77,16 +80,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-dbc92dda8186f57fa2e333fbb71d6a9d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-a06763021a52c43c40a351ac8b799b8f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-6453f418aeef366c23116eb9cb0b6816.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5c1318cf63eba56dbef7ba16bc7d56f5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7ce31f814c0102a4fb143b9f8eb3dd75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-2d8a13c22bfe61b7e107d01402660e1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-7ce31f814c0102a4fb143b9f8eb3dd75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../../site_libs/quarto-contrib/pseudocode-2.4.1/pseudocode.min.js"></script>
-<link href="../../site_libs/quarto-contrib/pseudocode-2.4.1/pseudocode.min.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c364130664b097af9c6ee850ee585130.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-cc4c6e638dd70c3bf14a0f588f4fed20.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c364130664b097af9c6ee850ee585130.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -160,11 +161,11 @@ gtag('config', 'G-EX9H7GRLTH', { 'anonymize_ip': true});
         }
     }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" integrity="sha256-kbAFUDxdHwlYv01zraGjvjNZayxKtdoiJ38bDTFJtaQ=" crossorigin="anonymous">
-</script>
+<!-- MathJax itself is loaded by Quarto via html-math-method in _quarto.yml -->
+
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -410,6 +411,10 @@ window.Quarto = {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
+    <a class="nav-link" href="../../docs/development.html"> 
+<span class="menu-text">Development Notes</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -482,10 +487,13 @@ window.Quarto = {
    
   <ul>
   <li><a href="#問題" id="toc-問題" class="nav-link active" data-scroll-target="#問題">問題</a></li>
-  <li><a href="#証明-1" id="toc-証明-1" class="nav-link" data-scroll-target="#証明-1">証明 1</a></li>
-  <li><a href="#証明-2-ダランベールの収束判定法比判定法-ratio-test" id="toc-証明-2-ダランベールの収束判定法比判定法-ratio-test" class="nav-link" data-scroll-target="#証明-2-ダランベールの収束判定法比判定法-ratio-test">証明 2: ダランベールの収束判定法(比判定法, Ratio Test)</a>
+  <li><a href="#証明-1" id="toc-証明-1" class="nav-link" data-scroll-target="#証明-1">証明 1</a>
   <ul class="collapse">
   <li><a href="#leanを用いた証明" id="toc-leanを用いた証明" class="nav-link" data-scroll-target="#leanを用いた証明">Leanを用いた証明</a></li>
+  </ul></li>
+  <li><a href="#証明-2-ダランベールの収束判定法比判定法-ratio-test" id="toc-証明-2-ダランベールの収束判定法比判定法-ratio-test" class="nav-link" data-scroll-target="#証明-2-ダランベールの収束判定法比判定法-ratio-test">証明 2: ダランベールの収束判定法(比判定法, Ratio Test)</a>
+  <ul class="collapse">
+  <li><a href="#leanを用いた証明-1" id="toc-leanを用いた証明-1" class="nav-link" data-scroll-target="#leanを用いた証明-1">Leanを用いた証明</a></li>
   <li><a href="#leanコード解説" id="toc-leanコード解説" class="nav-link" data-scroll-target="#leanコード解説">Leanコード解説</a></li>
   </ul></li>
   <li><a href="#sec-exp-taylor" id="toc-sec-exp-taylor" class="nav-link" data-scroll-target="#sec-exp-taylor">指数関数のテイラー展開との関係</a></li>
@@ -540,6 +548,73 @@ x_n = \frac{a^n}{n!}
 <p><span class="math display">\[
 \lim_{n\to\infty}x_n=0.
 \]</span></p>
+<section id="leanを用いた証明" class="level3">
+<h3 class="anchored" data-anchor-id="leanを用いた証明">Leanを用いた証明</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> Mathlib</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> Filter Topology</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> <span class="kw">scoped</span> <span class="dt">Nat</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> RegmonkeyMath</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="do">/-- 任意の実数 `a` に対して `aⁿ/n!` は `0` に収束する（等比評価による直接証明）． -/</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> my_tendsto_pow_div_factorial_atTop1 (a : <span class="dt">ℝ</span>) :</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    Tendsto (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) atTop (𝓝 <span class="dv">0</span>) := <span class="kw">by</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- 閾値 N: 2|a| ≤ N となる自然数を取る</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">obtain</span> ⟨N, hN⟩ : <span class="kw">∃</span> N : <span class="dt">ℕ</span>, <span class="dv">2</span> * |a| ≤ (N : <span class="dt">ℝ</span>) := ⟨⌈<span class="dv">2</span> * |a|⌉₊, <span class="dt">Nat</span>.le_ceil _⟩</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 1: n ≥ N ならば |x_{n+1}| ≤ (1/2)|x_n|</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hstep : <span class="kw">∀</span> n, N ≤ n →</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>      |a ^ (n + <span class="dv">1</span>) / ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)| ≤ <span class="dv">1</span> / <span class="dv">2</span> * |a ^ n / (n ! : <span class="dt">ℝ</span>)| := <span class="kw">by</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">intro</span> n hn</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> h2a : <span class="dv">2</span> * |a| ≤ (n : <span class="dt">ℝ</span>) + <span class="dv">1</span> := <span class="kw">by</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>      <span class="kw">have</span> h₂ : (N : <span class="dt">ℝ</span>) ≤ (n : <span class="dt">ℝ</span>) := <span class="kw">by</span> <span class="fu">exact_mod_cast</span> hn</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">linarith</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> hfac : ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>) = ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) * n ! := <span class="kw">by</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rw</span> [<span class="dt">Nat</span>.factorial_succ]; <span class="fu">push_cast</span>; <span class="fu">ring</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> hn1 : (<span class="dv">0</span> : <span class="dt">ℝ</span>) &lt; (n : <span class="dt">ℝ</span>) + <span class="dv">1</span> := <span class="kw">by</span> <span class="fu">positivity</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">calc</span> |a ^ (n + <span class="dv">1</span>) / ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)|</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        = |a| / ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) * (|a| ^ n / n !) := <span class="kw">by</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rw</span> [abs_div, abs_pow, <span class="dt">Nat</span>.abs_cast, hfac, pow_succ]</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>          <span class="fu">field_simp</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      _ ≤ <span class="dv">1</span> / <span class="dv">2</span> * (|a| ^ n / n !) := <span class="kw">by</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>          <span class="kw">have</span> h : |a| / ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) ≤ <span class="dv">1</span> / <span class="dv">2</span> := <span class="kw">by</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>            <span class="fu">rw</span> [div_le_iff₀ hn1]; <span class="fu">linarith</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>          <span class="fu">exact</span> mul_le_mul_of_nonneg_right h (<span class="kw">by</span> <span class="fu">positivity</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>      _ = <span class="dv">1</span> / <span class="dv">2</span> * |a ^ n / (n ! : <span class="dt">ℝ</span>)| := <span class="kw">by</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rw</span> [abs_div, abs_pow, <span class="dt">Nat</span>.abs_cast]</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 2: k についての帰納法で |x_{N+k}| ≤ (1/2)^k * |x_N|</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hgeo : <span class="kw">∀</span> k : <span class="dt">ℕ</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>      |a ^ (N + k) / ((N + k)! : <span class="dt">ℝ</span>)| ≤ (<span class="dv">1</span> / <span class="dv">2</span>) ^ k * |a ^ N / (N ! : <span class="dt">ℝ</span>)| := <span class="kw">by</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">intro</span> k</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">induction</span> k <span class="kw">with</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    | zero =&gt; <span class="fu">simp</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    | succ k ih =&gt;</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>      <span class="kw">calc</span> |a ^ (N + (k + <span class="dv">1</span>)) / ((N + (k + <span class="dv">1</span>))! : <span class="dt">ℝ</span>)|</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>          = |a ^ (N + k + <span class="dv">1</span>) / ((N + k + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)| := <span class="kw">by</span> <span class="fu">rw</span> [← add_assoc]</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        _ ≤ <span class="dv">1</span> / <span class="dv">2</span> * |a ^ (N + k) / ((N + k)! : <span class="dt">ℝ</span>)| :=</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>            hstep (N + k) (<span class="dt">Nat</span>.le_add_right N k)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        _ ≤ <span class="dv">1</span> / <span class="dv">2</span> * ((<span class="dv">1</span> / <span class="dv">2</span>) ^ k * |a ^ N / (N ! : <span class="dt">ℝ</span>)|) :=</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>            mul_le_mul_of_nonneg_left ih (<span class="kw">by</span> <span class="fu">norm_num</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>        _ = (<span class="dv">1</span> / <span class="dv">2</span>) ^ (k + <span class="dv">1</span>) * |a ^ N / (N ! : <span class="dt">ℝ</span>)| := <span class="kw">by</span> <span class="fu">ring</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 3: 上界 (1/2)^k * |x_N| は 0 に収束</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hbound : Tendsto (<span class="kw">fun</span> k : <span class="dt">ℕ</span> ↦ (<span class="dv">1</span> / <span class="dv">2</span> : <span class="dt">ℝ</span>) ^ k * |a ^ N / (N ! : <span class="dt">ℝ</span>)|)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>      atTop (𝓝 <span class="dv">0</span>) := <span class="kw">by</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> hhalf : Tendsto (<span class="kw">fun</span> k : <span class="dt">ℕ</span> ↦ (<span class="dv">1</span> / <span class="dv">2</span> : <span class="dt">ℝ</span>) ^ k) atTop (𝓝 <span class="dv">0</span>) :=</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>      tendsto_pow_atTop_nhds_zero_of_lt_one (<span class="kw">by</span> <span class="fu">norm_num</span>) (<span class="kw">by</span> <span class="fu">norm_num</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">simpa</span> <span class="kw">using</span> hhalf.mul_const _</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 4: はさみうちで x_{N+k} → 0 (k → ∞)</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hshift : Tendsto (<span class="kw">fun</span> k ↦ a ^ (N + k) / ((N + k)! : <span class="dt">ℝ</span>)) atTop (𝓝 <span class="dv">0</span>) := <span class="kw">by</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">refine</span> squeeze_zero_norm (<span class="kw">fun</span> k ↦ ?_) hbound</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rw</span> [<span class="dt">Real</span>.norm_eq_abs]</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="fu">exact</span> hgeo k</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 5: 添字シフトを外して x_n → 0 (n → ∞)</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hshift' : Tendsto (<span class="kw">fun</span> k ↦ a ^ (k + N) / ((k + N)! : <span class="dt">ℝ</span>)) atTop (𝓝 <span class="dv">0</span>) := <span class="kw">by</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    <span class="fu">simpa</span> [add_comm] <span class="kw">using</span> hshift</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exact</span> (tendsto_add_atTop_iff_nat N).mp hshift'</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> RegmonkeyMath</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
 </section>
 <section id="証明-2-ダランベールの収束判定法比判定法-ratio-test" class="level2">
 <h2 class="anchored" data-anchor-id="証明-2-ダランベールの収束判定法比判定法-ratio-test">証明 2: ダランベールの収束判定法(比判定法, Ratio Test)</h2>
@@ -615,8 +690,8 @@ x_n=\frac{a^n}{n!}
 \end{align*}
 \]</span></p>
 </div>
-<section id="leanを用いた証明" class="level3">
-<h3 class="anchored" data-anchor-id="leanを用いた証明">Leanを用いた証明</h3>
+<section id="leanを用いた証明-1" class="level3">
+<h3 class="anchored" data-anchor-id="leanを用いた証明-1">Leanを用いた証明</h3>
 <p>上の証明を Lean 4 + <a href="https://leanprover-community.github.io/mathlib4_docs/">Mathlib</a> で形式化します．</p>
 <div class="custom_problem blog-custom-border">
 <p><span class="def-title-no-before">手順</span></p>
@@ -627,55 +702,55 @@ x_n=\frac{a^n}{n!}
 </ol>
 <p>という流れ</p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-overflow="wrap" data-code-fold="show"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> Mathlib</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> Filter Topology</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> <span class="kw">scoped</span> <span class="dt">Nat</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> RegmonkeyMath</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="do">/-- 任意の実数 `a` に対して `aⁿ/n!` は `0` に収束する． -/</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> my_tendsto_pow_div_factorial_atTop (a : <span class="dt">ℝ</span>) :</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    Tendsto (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) atTop (𝓝 <span class="dv">0</span>) := <span class="kw">by</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 1: n ≥ ⌈2|a|⌉ ならば |x_{n+1}| ≤ (1/2)|x_n|</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hratio : <span class="kw">∀ᶠ</span> n <span class="kw">in</span> atTop,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      ‖a ^ (n + <span class="dv">1</span>) / ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)‖ ≤ <span class="dv">1</span> / <span class="dv">2</span> * ‖a ^ n / (n ! : <span class="dt">ℝ</span>)‖ := <span class="kw">by</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter_upwards</span> [eventually_ge_atTop ⌈<span class="dv">2</span> * |a|⌉₊] <span class="kw">with</span> n hn</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- n ≥ ⌈2|a|⌉ から 2|a| ≤ n + 1 を取り出す</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> h2a : <span class="dv">2</span> * |a| ≤ (n : <span class="dt">ℝ</span>) + <span class="dv">1</span> := <span class="kw">by</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>      <span class="kw">have</span> h₁ : <span class="dv">2</span> * |a| ≤ (⌈<span class="dv">2</span> * |a|⌉₊ : <span class="dt">ℝ</span>) := <span class="dt">Nat</span>.le_ceil _</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      <span class="kw">have</span> h₂ : ((⌈<span class="dv">2</span> * |a|⌉₊ : <span class="dt">ℕ</span>) : <span class="dt">ℝ</span>) ≤ n := <span class="kw">by</span> <span class="fu">exact_mod_cast</span> hn</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>      <span class="fu">linarith</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">--- (n+1)! = (n+1)n!</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> hfac : ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>) = ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) * n ! := <span class="kw">by</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rw</span> [<span class="dt">Nat</span>.factorial_succ]; <span class="fu">push_cast</span>; <span class="fu">ring</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="co">--- 分母 n+1 が正であること</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> hn1 : (<span class="dv">0</span> : <span class="dt">ℝ</span>) &lt; (n : <span class="dt">ℝ</span>) + <span class="dv">1</span> := <span class="kw">by</span> <span class="fu">positivity</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rw</span> [<span class="dt">Real</span>.norm_eq_abs, <span class="dt">Real</span>.norm_eq_abs]</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">calc</span> |a ^ (n + <span class="dv">1</span>) / ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)|</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        = |a| / ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) * (|a| ^ n / n !) := <span class="kw">by</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rw</span> [abs_div, abs_pow, <span class="dt">Nat</span>.abs_cast, hfac, pow_succ]</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>          <span class="fu">field_simp</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>      _ ≤ <span class="dv">1</span> / <span class="dv">2</span> * (|a| ^ n / n !) := <span class="kw">by</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>          <span class="kw">have</span> h : |a| / ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) ≤ <span class="dv">1</span> / <span class="dv">2</span> := <span class="kw">by</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>            <span class="fu">rw</span> [div_le_iff₀ hn1]</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>            <span class="fu">linarith</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>          <span class="fu">exact</span> mul_le_mul_of_nonneg_right h (<span class="kw">by</span> <span class="fu">positivity</span>)</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>      _ = <span class="dv">1</span> / <span class="dv">2</span> * |a ^ n / (n ! : <span class="dt">ℝ</span>)| := <span class="kw">by</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rw</span> [abs_div, abs_pow, <span class="dt">Nat</span>.abs_cast]</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 2: 比判定法により級数 Σ aⁿ/n! は収束する</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hsum : Summable (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) :=</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    summable_of_ratio_norm_eventually_le (<span class="kw">by</span> <span class="fu">norm_num</span>) hratio</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 3: 収束級数の一般項は 0 に収束する</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exact</span> hsum.tendsto_atTop_zero</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> RegmonkeyMath</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-code-overflow="wrap" data-code-fold="show"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> Mathlib</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> Filter Topology</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> <span class="kw">scoped</span> <span class="dt">Nat</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> RegmonkeyMath</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="do">/-- 任意の実数 `a` に対して `aⁿ/n!` は `0` に収束する． -/</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> my_tendsto_pow_div_factorial_atTop (a : <span class="dt">ℝ</span>) :</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    Tendsto (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) atTop (𝓝 <span class="dv">0</span>) := <span class="kw">by</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 1: n ≥ ⌈2|a|⌉ ならば |x_{n+1}| ≤ (1/2)|x_n|</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hratio : <span class="kw">∀ᶠ</span> n <span class="kw">in</span> atTop,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>      ‖a ^ (n + <span class="dv">1</span>) / ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)‖ ≤ <span class="dv">1</span> / <span class="dv">2</span> * ‖a ^ n / (n ! : <span class="dt">ℝ</span>)‖ := <span class="kw">by</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter_upwards</span> [eventually_ge_atTop ⌈<span class="dv">2</span> * |a|⌉₊] <span class="kw">with</span> n hn</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">-- n ≥ ⌈2|a|⌉ から 2|a| ≤ n + 1 を取り出す</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> h2a : <span class="dv">2</span> * |a| ≤ (n : <span class="dt">ℝ</span>) + <span class="dv">1</span> := <span class="kw">by</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>      <span class="kw">have</span> h₁ : <span class="dv">2</span> * |a| ≤ (⌈<span class="dv">2</span> * |a|⌉₊ : <span class="dt">ℝ</span>) := <span class="dt">Nat</span>.le_ceil _</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>      <span class="kw">have</span> h₂ : ((⌈<span class="dv">2</span> * |a|⌉₊ : <span class="dt">ℕ</span>) : <span class="dt">ℝ</span>) ≤ n := <span class="kw">by</span> <span class="fu">exact_mod_cast</span> hn</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="fu">linarith</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">--- (n+1)! = (n+1)n!</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> hfac : ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>) = ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) * n ! := <span class="kw">by</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rw</span> [<span class="dt">Nat</span>.factorial_succ]; <span class="fu">push_cast</span>; <span class="fu">ring</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="co">--- 分母 n+1 が正であること</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">have</span> hn1 : (<span class="dv">0</span> : <span class="dt">ℝ</span>) &lt; (n : <span class="dt">ℝ</span>) + <span class="dv">1</span> := <span class="kw">by</span> <span class="fu">positivity</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rw</span> [<span class="dt">Real</span>.norm_eq_abs, <span class="dt">Real</span>.norm_eq_abs]</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="kw">calc</span> |a ^ (n + <span class="dv">1</span>) / ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)|</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        = |a| / ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) * (|a| ^ n / n !) := <span class="kw">by</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rw</span> [abs_div, abs_pow, <span class="dt">Nat</span>.abs_cast, hfac, pow_succ]</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>          <span class="fu">field_simp</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>      _ ≤ <span class="dv">1</span> / <span class="dv">2</span> * (|a| ^ n / n !) := <span class="kw">by</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>          <span class="kw">have</span> h : |a| / ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) ≤ <span class="dv">1</span> / <span class="dv">2</span> := <span class="kw">by</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>            <span class="fu">rw</span> [div_le_iff₀ hn1]</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>            <span class="fu">linarith</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>          <span class="fu">exact</span> mul_le_mul_of_nonneg_right h (<span class="kw">by</span> <span class="fu">positivity</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>      _ = <span class="dv">1</span> / <span class="dv">2</span> * |a ^ n / (n ! : <span class="dt">ℝ</span>)| := <span class="kw">by</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>          <span class="fu">rw</span> [abs_div, abs_pow, <span class="dt">Nat</span>.abs_cast]</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 2: 比判定法により級数 Σ aⁿ/n! は収束する</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> hsum : Summable (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) :=</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    summable_of_ratio_norm_eventually_le (<span class="kw">by</span> <span class="fu">norm_num</span>) hratio</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- Step 3: 収束級数の一般項は 0 に収束する</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exact</span> hsum.tendsto_atTop_zero</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> RegmonkeyMath</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="leanコード解説" class="level3">
 <h3 class="anchored" data-anchor-id="leanコード解説">Leanコード解説</h3>
 <p><span class="mini-section">主張の宣言</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> my_tendsto_pow_div_factorial_atTop (a : <span class="dt">ℝ</span>) :</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    Tendsto (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) atTop (𝓝 <span class="dv">0</span>) := <span class="kw">by</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">theorem</span> my_tendsto_pow_div_factorial_atTop (a : <span class="dt">ℝ</span>) :</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    Tendsto (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) atTop (𝓝 <span class="dv">0</span>) := <span class="kw">by</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>theorem</code> コマンド: 証明したい命題を定義するコマンド</li>
 <li><code>example</code> コマンドを用いてもよい（あとで参照することはできなくなる）</li>
@@ -720,17 +795,17 @@ x_n=\frac{a^n}{n!}
 <li><code>Tendsto f atTop (𝓝 0)</code> を展開すると <span class="math inline">\(\forall \varepsilon &gt; 0,\ \exists N,\ \forall n \geq N,\ |f(n)| &lt; \varepsilon\)</span> と同値</li>
 </ul>
 <p><span class="mini-section"><code>filter_upwards</code>: eventually の具体化</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">filter_upwards</span> [eventually_ge_atTop ⌈<span class="dv">2</span> * |a|⌉₊] <span class="kw">with</span> n hn</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">filter_upwards</span> [eventually_ge_atTop ⌈<span class="dv">2</span> * |a|⌉₊] <span class="kw">with</span> n hn</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>eventually_ge_atTop ⌈2|a|⌉₊</code>: 「いずれ <span class="math inline">\(n \geq \lceil 2|a| \rceil\)</span> になる」という事実</li>
 <li><code>filter_upwards [...] with n hn</code>: 「以降 <span class="math inline">\(n \geq \lceil 2|a| \rceil\)</span> を満たす <span class="math inline">\(n\)</span> をひとつ固定して示せばよい」とゴールを変換し，仮定 <code>hn : ⌈2 * |a|⌉₊ ≤ n</code> を得る</li>
 <li><code>⌈·⌉₊</code>: 自然数への切り上げ（<code>Nat.ceil</code>）</li>
 </ul>
 <p><span class="mini-section">キャスト処理</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">have</span> h2a : <span class="dv">2</span> * |a| ≤ (n : <span class="dt">ℝ</span>) + <span class="dv">1</span> := <span class="kw">by</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> h₁ : <span class="dv">2</span> * |a| ≤ (⌈<span class="dv">2</span> * |a|⌉₊ : <span class="dt">ℝ</span>) := <span class="dt">Nat</span>.le_ceil _</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> h₂ : ((⌈<span class="dv">2</span> * |a|⌉₊ : <span class="dt">ℕ</span>) : <span class="dt">ℝ</span>) ≤ n := <span class="kw">by</span> <span class="fu">exact_mod_cast</span> hn</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">linarith</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">have</span> h2a : <span class="dv">2</span> * |a| ≤ (n : <span class="dt">ℝ</span>) + <span class="dv">1</span> := <span class="kw">by</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> h₁ : <span class="dv">2</span> * |a| ≤ (⌈<span class="dv">2</span> * |a|⌉₊ : <span class="dt">ℝ</span>) := <span class="dt">Nat</span>.le_ceil _</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">have</span> h₂ : ((⌈<span class="dv">2</span> * |a|⌉₊ : <span class="dt">ℕ</span>) : <span class="dt">ℝ</span>) ≤ n := <span class="kw">by</span> <span class="fu">exact_mod_cast</span> hn</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">linarith</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p>不等式の鎖 <span class="math inline">\(2|a| \leq \lceil 2|a| \rceil \leq n \leq n+1\)</span> を構成している．</p>
 <div class="no-border-top-table">
 <table class="caption-top table">
@@ -765,10 +840,10 @@ x_n=\frac{a^n}{n!}
 </table>
 </div>
 <p><span class="mini-section"><code>calc</code>: 式変形の連鎖</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">calc</span> |a ^ (n + <span class="dv">1</span>) / ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)|</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    = |a| / ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) * (|a| ^ n / n !) := <span class="kw">by</span> ...</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  _ ≤ <span class="dv">1</span> / <span class="dv">2</span> * (|a| ^ n / n !) := <span class="kw">by</span> ...</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  _ = <span class="dv">1</span> / <span class="dv">2</span> * |a ^ n / (n ! : <span class="dt">ℝ</span>)| := <span class="kw">by</span> ...</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">calc</span> |a ^ (n + <span class="dv">1</span>) / ((n + <span class="dv">1</span>)! : <span class="dt">ℝ</span>)|</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    = |a| / ((n : <span class="dt">ℝ</span>) + <span class="dv">1</span>) * (|a| ^ n / n !) := <span class="kw">by</span> ...</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  _ ≤ <span class="dv">1</span> / <span class="dv">2</span> * (|a| ^ n / n !) := <span class="kw">by</span> ...</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  _ = <span class="dv">1</span> / <span class="dv">2</span> * |a ^ n / (n ! : <span class="dt">ℝ</span>)| := <span class="kw">by</span> ...</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>calc</code>: 数学の答案の「式変形の連鎖」をそのまま書ける構文．各ステップの正当化を <code>:= by ...</code> で個別に与える</li>
 <li>第1式: <span class="math inline">\(|x_{n+1}| = \frac{|a|}{n+1}\cdot\frac{|a|^n}{n!}\)</span> と分解（<code>abs_div</code>, <code>abs_pow</code>, <code>pow_succ</code>, <code>field_simp</code>）</li>
@@ -777,14 +852,14 @@ x_n=\frac{a^n}{n!}
 <li><code>rw</code>: Rewriteコマンド, <span class="math inline">\(A = B\)</span> ならば，恒等式より，<span class="math inline">\(A\)</span> を <span class="math inline">\(B\)</span> に置き換える操作</li>
 </ul>
 <p><span class="mini-section">Step 2: 比判定法</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">have</span> hsum : Summable (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) :=</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  summable_of_ratio_norm_eventually_le (<span class="kw">by</span> <span class="fu">norm_num</span>) hratio</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">have</span> hsum : Summable (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) :=</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  summable_of_ratio_norm_eventually_le (<span class="kw">by</span> <span class="fu">norm_num</span>) hratio</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>summable_of_ratio_norm_eventually_le</code>: 比判定法（ratio test）．「ある <span class="math inline">\(r &lt; 1\)</span> が存在して十分大きい <span class="math inline">\(n\)</span> で <span class="math inline">\(\|x_{n+1}\| \leq r\|x_n\|\)</span> ならば <span class="math inline">\(\sum x_n\)</span> は収束」</li>
 <li><code>(by norm_num)</code>: <span class="math inline">\(1/2 &lt; 1\)</span> を数値計算で証明</li>
 </ul>
 <p><span class="mini-section">Step 3: 結論</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exact</span> hsum.tendsto_atTop_zero</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exact</span> hsum.tendsto_atTop_zero</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>Summable.tendsto_atTop_zero</code>: 収束級数の一般項は <span class="math inline">\(0\)</span> に収束する（収束級数の必要条件）</li>
 </ul>
@@ -807,13 +882,13 @@ x_n=\frac{a^n}{n!}
 <div class="cell">
 <details class="code-fold">
 <summary>コード</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> Mathlib</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> Filter Topology</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> <span class="kw">scoped</span> <span class="dt">Nat</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="kw">example</span> (a : <span class="dt">ℝ</span>) : Tendsto (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) atTop (𝓝 <span class="dv">0</span>) :=</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  (<span class="dt">Real</span>.summable_pow_div_factorial a).tendsto_atTop_zero</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode lean code-with-copy"><code class="sourceCode lean4"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> Mathlib</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> Filter Topology</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">open</span> <span class="kw">scoped</span> <span class="dt">Nat</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">example</span> (a : <span class="dt">ℝ</span>) : Tendsto (<span class="kw">fun</span> n ↦ a ^ n / n ! : <span class="dt">ℕ</span> → <span class="dt">ℝ</span>) atTop (𝓝 <span class="dv">0</span>) :=</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  (<span class="dt">Real</span>.summable_pow_div_factorial a).tendsto_atTop_zero</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -849,6 +924,25 @@ x_n=\frac{a^n}{n!}
         modName = modName.replace("Proposition", "Property");
         modName = modName.replace("Example", "<strong>&#9654;</strong>&nbsp; Example");
         title.innerHTML = modName;
+    });
+
+    // Rule: 未使用の Corollary (#cor-, lang: ja では「系」) を Rule として表示する
+    document.querySelectorAll('.custom_rule .theorem-title').forEach((title) => {
+        title.innerHTML = title.innerHTML
+            .replace(/^<strong>(系|Corollary)/, "<strong>Rule")
+            .replace(/\s*\((.*)\)<\/strong>$/, ": $1</strong>");
+        // タイトルの後で改行し，本文を次の行から始める
+        title.style.display = "block";
+        title.style.paddingBottom = "0.5em";
+        title.style.fontSize = "1.1em";
+        // 本文がリスト等で始まると Quarto がタイトル後に &nbsp; を残し空行になるため除去する
+        while (title.nextSibling && title.nextSibling.nodeType === Node.TEXT_NODE
+               && title.nextSibling.textContent.trim() === "") {
+            title.nextSibling.remove();
+        }
+        if (!title.nextSibling) {
+            title.parentElement.style.marginBottom = "0";
+        }
     });
  </script>
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1289,38 +1383,6 @@ x_n=\frac{a^n}{n!}
     </div>
   </div>
 </footer>
-    <script type="text/javascript">
-    (function(d) {
-      d.querySelectorAll(".pseudocode-container").forEach(function(el) {
-        let pseudocodeOptions = {
-          indentSize: el.dataset.indentSize || "1.2em",
-          commentDelimiter: el.dataset.commentDelimiter || "//",
-          lineNumber: el.dataset.lineNumber === "true" ? true : false,
-          lineNumberPunc: el.dataset.lineNumberPunc || ":",
-          noEnd: el.dataset.noEnd === "true" ? true : false,
-          titlePrefix: el.dataset.captionPrefix || "Algorithm"
-        };
-        pseudocode.renderElement(el.querySelector(".pseudocode"), pseudocodeOptions);
-      });
-    })(document);
-    (function(d) {
-      d.querySelectorAll(".pseudocode-container").forEach(function(el) {
-        let captionSpan = el.querySelector(".ps-root > .ps-algorithm > .ps-line > .ps-keyword")
-        if (captionSpan !== null) {
-          let captionPrefix = el.dataset.captionPrefix + " ";
-          let captionNumber = "";
-          if (el.dataset.pseudocodeNumber) {
-            captionNumber = el.dataset.pseudocodeNumber + " ";
-            if (el.dataset.chapterLevel) {
-              captionNumber = el.dataset.chapterLevel + "." + captionNumber;
-            }
-          }
-          captionSpan.innerHTML = captionPrefix + captionNumber;
-        }
-      });
-    })(document);
-    </script>
-  
 
 
 
