@@ -452,12 +452,6 @@ $$
 :::
 
 
-
-
-
-
-
-
 References
 ----------
 - [does-the-sequence-an-n-converge](https://math.stackexchange.com/questions/1672641/does-the-sequence-an-n-converge)
