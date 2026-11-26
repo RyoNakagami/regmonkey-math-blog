@@ -97,6 +97,7 @@ new slug="" date=today:
 tag-search *args:
     #!/usr/bin/env bash
     # Usage: just tag-search <pattern> [--asc|--desc] [-a]
+    #        just tag-search --all [--asc|--desc] [-a]
     #
     # posts/*/index.qmd の frontmatter の categories を正規表現（ERE）で検索し，
     # いずれかの category がマッチした記事ディレクトリを一覧表示します。
@@ -105,6 +106,8 @@ tag-search *args:
     #
     # Arguments:
     #   pattern  category にマッチさせる正規表現（例: 数列, '^(解析|代数)$'）
+    #   --all    pattern を指定せず，すべての記事を categories 付きで表示
+    #            （categories のない記事は [] と表示）
     #   --asc    date の古い順に表示
     #   --desc   date の新しい順に表示（デフォルト）
     #   -a       ディレクトリではなく index.qmd のパスまで表示
@@ -117,12 +120,15 @@ tag-search *args:
     #   just tag-search '^数列$' --asc
     #   just tag-search '解析|代数' --desc
     #   just tag-search 数列 -a
+    #   just tag-search --all --asc
     set -euo pipefail
     pattern=""
+    all=0
     order="desc"
     show_file=0
     for a in "$@"; do
       case "$a" in
+        --all)  all=1 ;;
         --asc)  order="asc" ;;
         -a)     show_file=1 ;;
         --desc) order="desc" ;;
@@ -137,7 +143,10 @@ tag-search *args:
           pattern="$a" ;;
       esac
     done
-    if [[ -z "$pattern" ]]; then
+    if (( all )) && [[ -n "$pattern" ]]; then
+      echo "error: --all と pattern は同時に指定できません" >&2; exit 1
+    fi
+    if (( ! all )) && [[ -z "$pattern" ]]; then
       exec "{{just_executable()}}" --justfile "{{justfile()}}" help tag-search
     fi
     # 不正な正規表現を事前に検出する（検索と同じ awk で評価）
@@ -148,7 +157,7 @@ tag-search *args:
     cd "{{justfile_directory()}}"
     # 全ファイルを1回の awk で処理する．frontmatter（先頭の --- から次の --- まで）だけを読む
     result=$(
-      awk -v show_file="$show_file" -v pat="$(printf '%s' "$pattern" | tr '[:upper:]' '[:lower:]')" '
+      awk -v all="$all" -v show_file="$show_file" -v pat="$(printf '%s' "$pattern" | tr '[:upper:]' '[:lower:]')" '
         function flush() {
           if (hit) {
             if (date == "") date = substr(dir, 7, 10)
@@ -158,6 +167,7 @@ tag-search *args:
         }
         FNR == 1 {
           flush()
+          hit = all
           path = FILENAME; dir = path; sub(/\/index\.qmd$/, "", dir)
           if ($0 ~ /^---[ \t]*$/) infm = 1
           next
@@ -173,18 +183,22 @@ tag-search *args:
           n = split(c, arr, ",")
           for (i = 1; i <= n; i++) {
             t = arr[i]; gsub(/^[ \t"\047]+|[ \t"\047]+$/, "", t)
-            if (tolower(t) ~ pat) hit = 1
+            if (!all && tolower(t) ~ pat) hit = 1
           }
         }
         END { flush() }
       ' posts/*/index.qmd | sort -t$'\t' "${sort_opt[@]}" -k2,2
     )
     if [[ -z "$result" ]]; then
-      echo "no posts matched: $pattern" >&2
+      if (( all )); then echo "no posts found" >&2; else echo "no posts matched: $pattern" >&2; fi
       exit 1
     fi
     printf '%s\n' "$result" | column -t -s$'\t'
-    echo "$(printf '%s\n' "$result" | wc -l) posts matched" >&2
+    if (( all )); then
+      echo "$(printf '%s\n' "$result" | wc -l) posts" >&2
+    else
+      echo "$(printf '%s\n' "$result" | wc -l) posts matched" >&2
+    fi
 
 [doc("サイトをレンダリングして公開（--preview でローカルプレビュー）")]
 [positional-arguments]
