@@ -190,25 +190,31 @@ tag-search *args:
 [positional-arguments]
 publish *args:
     #!/usr/bin/env bash
-    # Usage: just publish [--preview]
+    # Usage: just publish [--preview] [-y|--yes]
     #
     # サイト全体をレンダリングして公開します。
     #
     # Options:
     #   --preview  公開せず quarto preview でローカルプレビューする
+    #   -y, --yes  公開先の選択・確認を省略し，_publish.yml の id: gh-pages
+    #              (https://ryonakagami.github.io/regmonkey-math-blog) へ公開する
     #
     # Runs:
     #   (default)    quarto render && quarto publish --no-render
+    #   --yes        quarto render && quarto publish --id gh-pages --no-render --no-prompt
     #   --preview    quarto preview
     #
     # Examples:
     #   just publish
+    #   just publish --yes
     #   just publish --preview
     set -euo pipefail
     preview=0
+    yes=0
     for a in "$@"; do
       case "$a" in
         --preview) preview=1 ;;
+        -y|--yes)  yes=1 ;;
         -h|--help|help)
           exec "{{just_executable()}}" --justfile "{{justfile()}}" help publish ;;
         *)
@@ -221,4 +227,10 @@ publish *args:
     fi
     quarto render
     # render 済みなので publish 側での再レンダリングは省く
-    quarto publish --no-render
+    if (( yes )); then
+      # 公開先は _publish.yml で固定．gh-pages provider は git の gh-pages ブランチからも
+      # 同じ公開先を自動検出し候補が重複するため，--id で1件に絞ってから --no-prompt で確認を省く
+      quarto publish --id gh-pages --no-render --no-prompt
+    else
+      quarto publish --no-render
+    fi

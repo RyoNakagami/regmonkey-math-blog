@@ -1,0 +1,4 @@
+- source: project
+  gh-pages:
+    - id: gh-pages
+      url: https://ryonakagami.github.io/regmonkey-math-blog
