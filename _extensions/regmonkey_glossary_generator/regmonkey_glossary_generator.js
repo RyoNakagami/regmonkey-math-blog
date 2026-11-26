@@ -11,19 +11,51 @@ document.addEventListener("DOMContentLoaded", () => {
   const isSafeUrl = (url) =>
     /^(https?:\/\/|\/|\.{1,2}\/|#|mailto:)/i.test(url);
 
+  // Inline code (`...`) and math segments ($$...$$ / $...$ / \(...\) / \[...\])
+  // are matched in one left-to-right pass, so `$x$` inside backticks stays code.
+  const TOKEN_RE = /(`[^`]+`|\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?<!\\)\$(?:\\\$|[^$\n])+?\$)/;
+
+  // Math is set aside behind \u0000N\u0000 placeholders so that the link
+  // rewriting below cannot touch TeX like $[0,1](x)$; it is restored as
+  // escaped TeX source, which MathJax reads from the text nodes.
+  const MATH_PLACEHOLDER_RE = /\u0000(\d+)\u0000/g;
+
   // Escape first, then re-introduce <code> for inline backticks and <a> for
   // links. Backticks and [text](url) survive escapeHtml unchanged; raw
   // <a href="..."> tags reappear as &lt;a href=&quot;...&quot;&gt; and are
   // re-introduced only when they carry nothing but a safe href.
-  const renderInline = (s) => escapeHtml(s)
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, url) =>
-      isSafeUrl(url) ? `<a href="${escapeHtml(url)}">${text}</a>` : m)
-    .replace(/&lt;a\s+href=&quot;((?:(?!&quot;).)+)&quot;\s*&gt;([\s\S]*?)&lt;\/a&gt;/g,
-      (m, href, text) =>
-        // `href` was captured from escaped text, so it is already
-        // attribute-safe; validate the scheme on the unescaped form.
-        isSafeUrl(href.replace(/&amp;/g, "&")) ? `<a href="${href}">${text}</a>` : m);
+  const renderInline = (s) => {
+    const math = [];
+    const masked = s
+      .split(TOKEN_RE)
+      .map((part, i) => {
+        if (i % 2 === 0 || part.startsWith("`")) return part;
+        math.push(part);
+        return `\u0000${math.length - 1}\u0000`;
+      })
+      .join("");
+    return escapeHtml(masked)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, url) =>
+        isSafeUrl(url) ? `<a href="${escapeHtml(url)}">${text}</a>` : m)
+      .replace(/&lt;a\s+href=&quot;((?:(?!&quot;).)+)&quot;\s*&gt;([\s\S]*?)&lt;\/a&gt;/g,
+        (m, href, text) =>
+          // `href` was captured from escaped text, so it is already
+          // attribute-safe; validate the scheme on the unescaped form.
+          isSafeUrl(href.replace(/&amp;/g, "&")) ? `<a href="${href}">${text}</a>` : m)
+      .replace(MATH_PLACEHOLDER_RE, (m, n) => escapeHtml(math[Number(n)]));
+  };
+
+  // MathJax (loaded with defer) may already have typeset the page before this
+  // handler runs, so typeset the generated glossary explicitly. If MathJax has
+  // not started yet, its initial page typeset will pick the glossary up.
+  const typesetGlossary = (el) => {
+    const mj = window.MathJax;
+    if (!mj || !mj.startup || !mj.startup.promise) return;
+    mj.startup.promise
+      .then(() => mj.typesetPromise([el]))
+      .catch(err => console.error("glossary: MathJax typeset failed", err));
+  };
 
   const indentOf = (line) => {
     const m = line.match(/^[ \t]*/);
@@ -109,6 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     container.innerHTML = "";
     container.appendChild(dl);
+    typesetGlossary(container);
 
   });
 

@@ -80,7 +80,7 @@
     "prefix": "def",
     "body": [
       "::: {#def- .custom_problem .blog-custom-border}",
-      "[エンタルピー]{.def-title}",
+      "### ",
       "",
       ":::",
       "",
@@ -111,12 +111,35 @@
     ],
     "description": "Gray Color Text Block"
   },
+  "rule": {
+    "scope": "quarto",
+    "prefix": "rule",
+    "body": [
+      "::: {#cor- .custom_problem .custom_rule .blog-custom-border}",
+      "",
+      ":::",
+      "",
+    ],
+    "description": "Rule block (Corollary renamed to Rule)"
+  },
+  "command": {
+    "scope": "quarto",
+    "prefix": "command",
+    "body": [
+      "::: {#cmd- .custom_command .blog-custom-border}",
+      "### ",
+      "",
+      ":::",
+      "",
+    ],
+    "description": "Command N block (numbered by filters/command-block.lua)"
+  },
   "problem": {
     "scope": "quarto",
     "prefix": "problem",
     "body": [
       "::: {#exr- .custom_problem .blog-custom-border}",
-      "[エンタルピー]{.def-title}",
+      "### ",
       "",
       ":::",
     ],
@@ -126,7 +149,7 @@
     "prefix": "exm",
     "body": [
       "::: {#exm- .custom_problem }",
-      "[エンタルピー]{.def-title}",
+      "### ",
       "",
       ":::",
       "***",
@@ -139,7 +162,7 @@
     "prefix": "thm",
     "body": [
       "::: {#thm- .custom_problem  .blog-custom-border}",
-      "[エンタルピー]{.def-title}",
+      "### ",
       "",
       ":::",
       "",

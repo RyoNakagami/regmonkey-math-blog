@@ -27,6 +27,11 @@ local({
       stop("`lake` not found on PATH. Install elan: https://github.com/leanprover/elan")
     }
     code <- paste(options$code, collapse = "\n")
+    # elan resolves the toolchain from the *cwd*'s lean-toolchain, not from
+    # `--dir`; knitr runs engines in the post's directory, which would pick
+    # elan's default toolchain and fail on Mathlib's .olean (incompatible header).
+    old_wd <- setwd(lean_dir)
+    on.exit(setwd(old_wd), add = TRUE)
     out <- suppressWarnings(system2(
       "lake",
       c("--dir", shQuote(lean_dir), "env", "lean", "--stdin"),

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Lua filters ported from regmonkey-datascience-blog: `crossref-heading-title` (headings as theorem titles), `command-block` (numbered "Command N" blocks with `@cmd-` refs), `circle-numbered` (①②③ lists)
+- Rule blocks (`.custom_rule` on `#cor-`), `.paren-list`, `.circle-numbered`, `.step-tag`, and `.padding-left-*` / `.code-padding` utilities
+- `justfile` with `help`, `new`, and `tag-search` recipes, plus Just syntax highlighting (`syntax/just.xml`)
+- VS Code snippets for `rule` and `command` blocks; file-watcher excludes for build/cache directories
+
+### Changed
+
+- Theorem-type snippets (`def` / `thm` / `exr` / `exm`) use a `### ` heading for the title instead of `[...]{.def-title}`
+- Listing table: fixed column widths, English column labels, and a stacked card layout on narrow screens
+- Glossary generator renders inline math (`$...$`, `$$...$$`, `\(...\)`, `\[...\]`) with MathJax while keeping safe-link support
+
 ## [0.1.0] - 2026-08-03
 
 Initial release.

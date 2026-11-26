@@ -1,2 +1,3 @@
 import RegmonkeyMath.Basic
-import RegmonkeyMath.SequenceConvergence_20260803
+import RegmonkeyMath.SequenceConvergence_20260803_proof1
+import RegmonkeyMath.SequenceConvergence_20260803_proof2

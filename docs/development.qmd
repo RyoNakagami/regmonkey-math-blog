@@ -1,0 +1,148 @@
+---
+title: "Development Notes"
+subtitle: "Lean / mathlib のバージョン変更手順"
+author: "Ryo Nakagami"
+date: "2026-11-27"
+date-modified: "2026-11-27"
+---
+
+## 前提：バージョンを決めているファイル
+
+Lean のバージョンは `_lean/` 配下の 3 ファイルで固定している．
+**3 つは必ず揃えて変更する**（ずれると `incompatible header` などで記事のレンダリングが失敗する）．
+
+| ファイル                    | 役割                                        | 例                         |
+| --------------------------- | ------------------------------------------- | -------------------------- |
+| `_lean/lean-toolchain`      | elan が使う Lean ツールチェーン             | `leanprover/lean4:v4.32.2` |
+| `_lean/lakefile.toml`       | 依存する mathlib のタグ（`[[require]] rev`）| `rev = "v4.32.2"`          |
+| `_lean/lake-manifest.json`  | 依存パッケージのコミット固定（自動生成）    | `lake update` が書き換える |
+
+mathlib は Lean のリリースごとに同名のタグ（`v4.X.Y`）を切っているので，
+**ツールチェーンと mathlib のタグは同じバージョン番号にする**．
+
+::: {.callout-important}
+## elan はカレントディレクトリでツールチェーンを決める
+
+elan は「コマンドを実行したディレクトリ」の `lean-toolchain` を見てツールチェーンを選ぶ．
+`lake --dir _lean ...` のように外から指定しても，`_lean/` 以外で実行すると
+elan の既定ツールチェーン（`stable`）が使われてしまう．
+
+- 以下のコマンドは **すべて `_lean/` で実行する**
+- 記事の `{lean}` チャンクを実行する `script/lean-engine.R` も，`_lean/` に `setwd()` してから `lake` を呼んでいる
+:::
+
+## 手順
+
+### 1. 変更先のバージョンを確認する
+
+mathlib に対応するタグがあるか確認する．
+
+```bash
+git ls-remote --tags https://github.com/leanprover-community/mathlib4 'v4.*' \
+  | sed 's|.*refs/tags/||' | grep -v '\^{}' | sort -V | tail
+```
+
+現在のバージョンは次で確認できる．
+
+```bash
+cd _lean
+cat lean-toolchain
+lean --version   # lean-toolchain と同じバージョンが表示されること
+```
+
+### 2. `lean-toolchain` と `lakefile.toml` を書き換える
+
+例として `v4.32.2` から `v4.36.0` に上げる場合：
+
+```bash
+cd _lean
+NEW=v4.36.0
+echo "leanprover/lean4:${NEW}" > lean-toolchain
+sed -i "s/^rev = \"v[0-9.]*\"/rev = \"${NEW}\"/" lakefile.toml
+git diff lean-toolchain lakefile.toml
+```
+
+`lean-toolchain` は mathlib の同じタグにある `lean-toolchain` と一致させるのが確実：
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/leanprover-community/mathlib4/${NEW}/lean-toolchain"
+```
+
+### 3. 依存を更新する
+
+```bash
+cd _lean
+lake update mathlib   # lake-manifest.json が更新される（新しいツールチェーンは elan が自動で入れる）
+```
+
+更新後に `git diff lean-toolchain` を見て，ツールチェーンが意図したバージョンのままか確認する．
+
+### 4. mathlib のビルド済みキャッシュを取得する
+
+```bash
+cd _lean
+lake exe cache get
+```
+
+::: {.callout-warning}
+## cache get は省略しない
+
+省略すると mathlib をソースからビルドすることになり，数時間かかる．
+また古いバージョンの `.olean` が残っていると，記事のレンダリング時に `incompatible header` で失敗する．
+:::
+
+### 5. ブログの Lean コードがビルドできるか確認する
+
+```bash
+cd _lean
+lake build
+```
+
+mathlib の更新で補題の名前が変わったり非推奨になったりすることがある．
+エラーや deprecation warning が出たら，`RegmonkeyMath/*.lean` と記事中の Lean コードを直す．
+
+### 6. Lean チャンクを含む記事を再レンダリングする
+
+`freeze: auto` のため，サイト全体を `quarto render` しても `_freeze/` にある古い実行結果が使われる．
+記事を **単体で** レンダリングすると，コードが必ず再実行されて `_freeze/` も更新される．
+
+```bash
+# {lean} チャンクを含む記事を探して 1 本ずつ再レンダリング
+grep -l '^```{lean' posts/*/index.qmd | while read -r f; do
+  quarto render "$f"
+done
+quarto render   # 最後にサイト全体をビルド
+```
+
+::: {.callout-note}
+`quarto preview` と同時に実行すると，同じ出力ファイルを取り合ってレンダリングが失敗する．
+プレビューは止めてから実行する．
+:::
+
+### 7. ドキュメントを更新してコミットする
+
+- `_lean/README.md` の構成図に書いてあるバージョン（`mathlib v4.X.Y` / `leanprover/lean4:v4.X.Y`）を更新する
+- 次のファイルをまとめてコミットする
+
+```bash
+git add _lean/lean-toolchain _lean/lakefile.toml _lean/lake-manifest.json \
+        _lean/README.md _freeze/ _lean/RegmonkeyMath/ posts/
+git commit -m "build(lean): bump lean toolchain and mathlib to ${NEW}"
+```
+
+### 8. （任意）古いツールチェーンを削除する
+
+```bash
+elan toolchain list
+elan toolchain uninstall leanprover/lean4:v4.32.2
+```
+
+## トラブルシューティング
+
+| 症状 | 原因 | 対処 |
+| --- | --- | --- |
+| `failed to read file '.../Mathlib.olean', incompatible header` | 実行時の Lean と，mathlib の `.olean` をビルドした Lean のバージョンが違う | `_lean/` で `lean --version` と `cat lean-toolchain` が一致するか確認する．一致していれば `lake exe cache get` をやり直す |
+| `_lean/` 以外で `lean --version` を実行すると別のバージョンが出る | elan の既定ツールチェーン（`stable`）が使われている | 正常な挙動．Lean のコマンドは `_lean/` で実行する |
+| `lake exe cache get` でファイルが見つからない | mathlib のタグと `lean-toolchain` が対応していない | 手順 2 の `curl` で mathlib 側の `lean-toolchain` と一致させる |
+| `lake build` が数時間終わらない | キャッシュを取得せずに mathlib をビルドしている | 中断して `lake exe cache get` を実行してから `lake build` する |
+| サイトに古い `#eval` 結果が表示される | `_freeze/` のキャッシュが使われている | 手順 6 のとおり記事を単体でレンダリングする |

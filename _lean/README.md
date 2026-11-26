@@ -8,8 +8,8 @@ Lean 4 / mathlib のコードを管理するプロジェクト．
 
 ```text
 _lean/
-├── lakefile.toml        # パッケージ定義（mathlib v4.32.2 依存）
-├── lean-toolchain       # leanprover/lean4:v4.32.2
+├── lakefile.toml        # パッケージ定義（mathlib v4.36.0 依存）
+├── lean-toolchain       # leanprover/lean4:v4.36.0
 ├── RegmonkeyMath.lean   # ライブラリのルートモジュール（import の集約）
 └── RegmonkeyMath/       # 記事ごとの Lean コードを置く
     └── Basic.lean       # サンプルモジュール

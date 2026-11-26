@@ -1,4 +1,18 @@
 {
+  // 生成物・キャッシュはファイル監視から外す
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.ipynb_checkpoints/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.quarto/**": true,
+    "**/_freeze/**": true,
+    "**/_site/**": true,
+    "**/_lean/.lake/**": true
+  },
+  "r.lsp.promptToInstall": false,
   // Lean: 保存・編集時に空白を自動削除しない
   "[lean4]": {
     // ファイル末尾の空行を保存時に削除しない（ユーザー設定の files.trimFinalNewlines: true を上書き）

@@ -5,8 +5,11 @@ project:
     port: 4212
 
 filters:
-  - pseudocode
   - regmonkey_glossary_generator
+  - path: filters/crossref-heading-title.lua
+    at: pre-ast
+  - filters/circle-numbered.lua
+  - filters/command-block.lua
 
 resources:
   - include/
@@ -45,6 +48,7 @@ website:
           - text: Presentation Blog
             href: https://ryonakagami.github.io/regmonkey-presentation/
     right:
+      - docs/development.qmd
       - about.qmd
       - REFERENCES.qmd
       - icon: github
@@ -78,6 +82,7 @@ format:
     highlight-style: github
     syntax-definitions:
       - syntax/lean4.xml
+      - syntax/just.xml
     theme:
       light:
         - standalone
@@ -102,10 +107,6 @@ format:
       margin-width: 250px
     mermaid:
       theme: neutral
-    pseudocode:
-      caption-prefix: "Algorithm"      # Prefix for captions (default: "Algorithm")
-      reference-prefix: "Algorithm"   # Prefix for references (default: "Algorithm")
-      caption-number: true
 
 engine: knitr
 
