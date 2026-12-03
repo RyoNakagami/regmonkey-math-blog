@@ -111,6 +111,35 @@ gtag('config', 'G-EX9H7GRLTH', { 'anonymize_ip': true});
 <!-- MathJax itself is loaded by Quarto via html-math-method in _quarto.yml -->
 
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="regmonkey math blog">
@@ -369,12 +398,15 @@ gtag('config', 'G-EX9H7GRLTH', { 'anonymize_ip': true});
   <ul>
   <li><a href="#changelog" id="toc-changelog" class="nav-link active" data-scroll-target="#changelog">Changelog</a>
   <ul class="collapse">
-  <li><a href="#unreleased" id="toc-unreleased" class="nav-link" data-scroll-target="#unreleased">[Unreleased]</a>
+  <li><a href="#unreleased" id="toc-unreleased" class="nav-link" data-scroll-target="#unreleased">Unreleased</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">0.2.0 - 2026-11-27</a>
   <ul class="collapse">
   <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
   <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
+  <li><a href="#removed" id="toc-removed" class="nav-link" data-scroll-target="#removed">Removed</a></li>
+  <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
   </ul></li>
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">[0.1.0] - 2026-08-03</a>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">0.1.0 - 2026-08-03</a>
   <ul class="collapse">
   <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
   </ul></li>
@@ -394,27 +426,51 @@ gtag('config', 'G-EX9H7GRLTH', { 'anonymize_ip': true});
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <section id="unreleased" class="level2">
-<h2 class="anchored" data-anchor-id="unreleased">[Unreleased]</h2>
+<h2 class="anchored" data-anchor-id="unreleased"><a href="https://github.com/RyoNakagami/regmonkey-math-blog/compare/v0.2.0...HEAD">Unreleased</a></h2>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"><a href="https://github.com/RyoNakagami/regmonkey-math-blog/compare/v0.1.0...v0.2.0">0.2.0</a> - 2026-11-27</h2>
 <section id="added" class="level3">
 <h3 class="anchored" data-anchor-id="added">Added</h3>
 <ul>
+<li>New post: solving simultaneous equations with statistical methods (<code>posts/2026-11-27-solving-equations-with-stats-trick/</code>)</li>
+<li>Sequence convergence post: direct proof of <span class="math inline">\(a^n/n! \to 0\)</span> via a geometric bound (<code>SequenceConvergence_20260803_proof1.lean</code>)</li>
 <li>Lua filters ported from regmonkey-datascience-blog: <code>crossref-heading-title</code> (headings as theorem titles), <code>command-block</code> (numbered “Command N” blocks with <code>@cmd-</code> refs), <code>circle-numbered</code> (①②③ lists)</li>
 <li>Rule blocks (<code>.custom_rule</code> on <code>#cor-</code>), <code>.paren-list</code>, <code>.circle-numbered</code>, <code>.step-tag</code>, and <code>.padding-left-*</code> / <code>.code-padding</code> utilities</li>
-<li><code>justfile</code> with <code>help</code>, <code>new</code>, and <code>tag-search</code> recipes, plus Just syntax highlighting (<code>syntax/just.xml</code>)</li>
+<li><code>justfile</code> with <code>help</code>, <code>new</code>, <code>tag-search</code>, and <code>publish</code> recipes, plus Just syntax highlighting (<code>syntax/just.xml</code>)</li>
+<li><code>just tag-search --all</code> lists every post with its categories (no pattern required)</li>
+<li><code>just publish --yes</code> publishes to GitHub Pages without prompts, with the destination pinned in <code>_publish.yml</code></li>
+<li>Development guide page (<code>docs/development.qmd</code>) linked from the navbar</li>
+<li>uv-managed Python virtual environment (<code>pyproject.toml</code>, <code>uv.lock</code>) auto-configured for reticulate via <code>.Rprofile</code></li>
 <li>VS Code snippets for <code>rule</code> and <code>command</code> blocks; file-watcher excludes for build/cache directories</li>
+<li>README section on publishing with <code>quarto publish</code></li>
 </ul>
 </section>
 <section id="changed" class="level3">
 <h3 class="anchored" data-anchor-id="changed">Changed</h3>
 <ul>
+<li>Lean toolchain bumped from v4.32.2 to v4.36.0 (dependencies updated in <code>_lean/lake-manifest.json</code>)</li>
 <li>Theorem-type snippets (<code>def</code> / <code>thm</code> / <code>exr</code> / <code>exm</code>) use a <code>###</code> heading for the title instead of <code>[...]{.def-title}</code></li>
 <li>Listing table: fixed column widths, English column labels, and a stacked card layout on narrow screens</li>
 <li>Glossary generator renders inline math (<code>$...$</code>, <code>$$...$$</code>, <code>\(...\)</code>, <code>\[...\]</code>) with MathJax while keeping safe-link support</li>
+<li>Sequence convergence post: existing Lean proof renamed to <code>SequenceConvergence_20260803_proof2.lean</code>; extra blank lines before references removed</li>
+</ul>
+</section>
+<section id="removed" class="level3">
+<h3 class="anchored" data-anchor-id="removed">Removed</h3>
+<ul>
+<li><code>pseudocode</code> (leovan) Quarto extension and its configuration</li>
+</ul>
+</section>
+<section id="fixed" class="level3">
+<h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
+<ul>
+<li>MathJax is loaded via Quarto’s <code>html-math-method</code> instead of a manual script tag</li>
 </ul>
 </section>
 </section>
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">[0.1.0] - 2026-08-03</h2>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1"><a href="https://github.com/RyoNakagami/regmonkey-math-blog/releases/tag/v0.1.0">0.1.0</a> - 2026-08-03</h2>
 <p>Initial release.</p>
 <section id="added-1" class="level3">
 <h3 class="anchored" data-anchor-id="added-1">Added</h3>
